@@ -1,0 +1,530 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathreplacing}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+\hypersetup{
+  pdftitle={L. Fejes Toth's strong-solidity conjecture (1979) holds for \{7,3\}},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathcal{C}}
+\newcommand{\SSet}{\mathcal{S}}
+\newcommand{\midpt}{\operatorname{mid}}
+\newcommand{\tip}{\operatorname{tip}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\cl}{\operatorname{cl}}
+
+\title[L.~Fejes T\'oth's strong-solidity conjecture (1979) holds for $\{7,3\}$]{L.~Fejes T\'oth's strong-solidity conjecture (1979)\\ holds for \texorpdfstring{$\{7,3\}$}{\{7,3\}}}
+\author{Dave Goel}
+\date{}
+\dedicatory{\upshape\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.24569388}{First version: November 25, 2026.}\textsuperscript{\normalfont 1}\quad This version: December 20, 2026.}
+
+\usepackage{enumitem}
+\usepackage{xurl}
+\urlstyle{same}
+\begin{document}
+
+\begin{abstract}
+A packing of open circular discs in the sphere, Euclidean plane, or hyperbolic plane is \emph{solid} if no finite subset can be rearranged so as to form, together with the rest, a packing not congruent to the original one; it is \emph{strongly solid} if it remains solid after any one circle is removed. L.~Fejes T\'oth conjectured that the face-incircles of the regular trihedral tiling $\{p,3\}$ form a strongly solid packing for every $p \ge 6$. A.~Bezdek (1979) proved the conjecture for all $p \ge 8$, leaving $p = 6$ (Euclidean) and $p = 7$ (hyperbolic) open. We prove that the face-incircles of $\{7,3\}$ form a strongly solid packing, leaving the Euclidean hexagonal packing $\{6,3\}$ as the sole remaining open case.\footnotemark[2]{} Combining this with an exact evaluation of the grade of saturatedness $g_7 = 3$, we obtain the order of solidity $k_7 = 1 = g_7 - 2$, settling L.~Fejes T\'oth's (1980) order-of-solidity formula at $p = 7$. The proof is elementary, self-contained, and computer-free. At $p = 7$, Bezdek's strict hyperbolic distance inequality degenerates to an exact equality reducing to an algebraic identity in $\mathbb{Q}(\cos(\pi/7))$, and concentric-zone runs shorten so his one-by-one joining order deadlocks; we overcome both obstructions with a sharp geometric pinning lemma and a single nine-site closing lemma tailored to the dual triangulation $\{3,7\}$. These results are verified in Lean.\footnotemark[3]
+\end{abstract}
+
+\maketitle
+\thispagestyle{empty}
+\interfootnotelinepenalty=10000
+\skip\footins=7pt plus 6pt minus 3pt
+\enlargethispage{36pt}
+\vspace{-12pt}
+\footnotetext[1]{\raggedright Public chronology (all times UTC; \href{https://github.com/david44hello/paper_fejes-toth-1979-strong-solidity-7-3/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-11-26, 20:55 UTC} --- v1.00 / first public Zenodo release (first version dated November 25, 2026; Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.24569388}{doi:10.5281/zenodo.24569388} (latest at \href{https://doi.org/10.5281/zenodo.24569387}{doi:10.5281/zenodo.24569387}; Lean~4 formalization at GitHub tag \texttt{v1.00}).
+\item \textbf{2026-12-20, 20:13 UTC} --- v2 (this version; Zenodo draft reserved; Lean wording standardized, mathematics and Lean source unchanged): Zenodo \href{https://doi.org/10.5281/zenodo.25462170}{doi:10.5281/zenodo.25462170} and GitHub \url{https://github.com/david44hello/paper_fejes-toth-1979-strong-solidity-7-3/tree/v2}
+\end{itemize}}
+\footnotetext[2]{\raggedright Expanded version, with further results~\cite{Goel2026Expanded}: \url{https://doi.org/10.5281/zenodo.24569389}}
+\footnotetext[3]{\raggedright These results are verified in Lean 4 using only Lean's three standard axioms, checked with lake comparator using nanoda 0.4.32, and registered on Palomar at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000005&version=1} for five selected statements. Lean source: \url{https://github.com/david44hello/paper_fejes-toth-1979-strong-solidity-7-3/tree/v1.00/lean} Details: The comparison on v1.00 covers all 43 statements of this focused paper. The registration on v1.01 covers Theorem~1.1, Corollary~1.2, the tiling certification and the two equivalences for packing and overlap of open discs. The Euclidean case remains open.}
+\setcounter{footnote}{3}
+
+\section{Introduction}\label{sec:intro}
+
+Imagine packing identical round discs tightly inside a regular tiling of a sphere, the flat plane, or the hyperbolic plane so that three tiles meet at every corner, and then removing a single disc: can any finite group of the remaining discs be lifted and set down again without overlap to form a genuinely new pattern? For nearly half a century, L\'aszl\'o Fejes T\'oth's strong-solidity conjecture has predicted that the answer is no whenever each disc has at least six neighbors. Despite the simplicity of the question, two boundary cases---the flat honeycomb ($p = 6$) and the first hyperbolic case ($p = 7$)---have stood as prominent unsolved problems in discrete geometry since 1979.
+
+In the hyperbolic plane $\HH^2$, no single canonical notion of global packing density captures the optimality of circle packings. To formulate optimality without density, L.~Fejes T\'oth~\cite{FejesToth1968} introduced \emph{solidity}: a packing of open circular discs (circles) in $S^2$, $\RR^2$, or $\HH^2$ is \emph{solid} if no finite subset of the discs can be rearranged (by arbitrary rigid motions, with no continuity or locality restriction) so as to form, together with the remaining discs, a packing not congruent to the original one. For each integer $p \ge 2$, let $\{p,3\}$ denote the regular trihedral tiling by congruent $p$-gons meeting three at each vertex ($S^2$ for $p \le 5$, $\RR^2$ for $p = 6$, and $\HH^2$ for $p \ge 7$). By a theorem of Imre~\cite{Imre1964} (see also~\cite{FejesToth1968}), the face-incircles of $\{p,3\}$ form a solid packing for every $p \ge 2$.
+
+A solid packing is \emph{strongly solid} if it remains solid after any one circle is removed. On $S^2$, removing one face-incircle of $\{2,3\}$, $\{3,3\}$, or $\{4,3\}$ destroys solidity~\cite[p.~203]{Bezdek1979}, whereas Danzer~\cite{Danzer1975} proved that the eleven circles left after removing one face-incircle of the dodecahedral tiling $\{5,3\}$ remain uniquely determined up to isometry, so $\{5,3\}$ is strongly solid. Motivated by this threshold, L.~Fejes T\'oth conjectured (first published in~\cite[p.~203]{Bezdek1979} and~\cite[p.~299]{FejesToth1980}) that the face-incircles of $\{p,3\}$ form a strongly solid packing for every $p \ge 6$. In 1979, A.~Bezdek~\cite{Bezdek1979} proved the conjecture for all $p \ge 8$ and remarked that ``the problem for $p = 6$ and $7$ is still open.'' Shortly afterward, L.~Fejes T\'oth~\cite{FejesToth1980} defined the \emph{order of solidity} $k_p$ and the \emph{grade of saturatedness} $g_p$ of the face-incircle packing $\Pi_p$ of $\{p,3\}$, proved that $k_p = g_p - 2$ for all $p \ge 8$, and wrote that this equality holds for $p = 2, 3, 4, 5$ and ``probably also for $p = 6$ and $7$,'' closing with open problems on strong and higher-order solidity~\cite[pp.~299, 302]{FejesToth1980}.
+
+Over the next four decades, the remaining cases were repeatedly singled out: for the Euclidean case $p = 6$, B\'ar\'any and Dolbilin~\cite[p.~107]{BaranyDolbilin1988} remarked that ``this conjecture is open and the solution seems to be difficult'' and Connelly and Dickinson~\cite[Conjecture~1]{ConnellyDickinson2014} placed it at the head of their study of periodic planar disc packings; A.~Bezdek, K.~Bezdek, and Connelly~\cite[Remark~2.8.1]{BezdekBezdekConnelly1998} highlighted it as ``an outstanding conjecture of L.~Fejes T\'oth'' with precisely $p = 6$ and $p = 7$ open; and G.~Fejes T\'oth, L.~Fejes T\'oth, and W.~Kuperberg~\cite[Section~3]{FTFTK2022} recorded both $p = 6$ and $p = 7$ as unsolved in their 2022 survey for Chapter~11 of the Springer \emph{Grundlehren} monograph \emph{Lagerungen}.
+
+Our main result settles the hyperbolic case $p = 7$ (Figure~\ref{fig:before_after}), leaving the Euclidean hexagonal packing $\{6,3\}$ as the sole remaining open case.
+
+\begin{theorem}\label{thm:main}
+The face-incircles of the regular hyperbolic tiling $\{7,3\}$ form a strongly solid packing.
+\end{theorem}
+
+Recall from~\cite{FejesToth1980} that a packing $\Pi$ of congruent circles is \emph{solid of order $k$} ($0 \le k < |\Pi| - 1$) if removing any $k$ circles leaves a \emph{$k$-truncation} $\Pi'$ of $\Pi$ that admits no finite rearrangement other than one congruent to some $k$-truncation of $\Pi$; its \emph{order of solidity} is the largest such integer $k$. Its \emph{grade of saturatedness} $g$ is the largest integer such that every circle congruent to those of $\Pi$, and distinct from each of them, intersects at least $g$ circles of $\Pi$. Since the symmetry group of $\{7,3\}$ acts transitively on faces, strong solidity is equivalent to solidity of order~$1$. Combining Theorem~\ref{thm:main} with an exact evaluation of $g_7$ resolves Fejes T\'oth's 1980 formula at $p = 7$.
+
+\begin{corollary}\label{cor:order}
+For the face-incircle packing $\Pi_7$ of $\{7,3\}$, the grade of saturatedness is $g_7 = 3$ and the order of solidity is $k_7 = 1 = g_7 - 2$.
+\end{corollary}
+
+\begin{figure}[ht]
+\centering
+\input{figures/fig1_before_after.tex}
+\caption{Status of L.~Fejes T\'oth's strong-solidity conjecture for the face-incircles of the regular trihedral tilings $\{p,3\}$. Red cells fail strong solidity, green cells are proved strongly solid, and grey cells remain open; the black vertical bars bracket the two cases $p \in \{6,7\}$ left open by A.~Bezdek~\cite{Bezdek1979} (and likewise left open for $k_p = g_p - 2$ in L.~Fejes T\'oth~\cite{FejesToth1980}). Theorem~\ref{thm:main} settles strong solidity for $p = 7$ (and Corollary~\ref{cor:order} settles $k_7 = g_7 - 2$), leaving the Euclidean hexagonal case $p = 6$ as the sole remaining open case.}
+\label{fig:before_after}
+\end{figure}
+
+\subsection*{Why \texorpdfstring{$p = 7$}{p = 7} is critical, and overview of the proof}
+Bezdek's proof for $p \ge 8$ builds an exhaustion $U_1 \subset U_2 \subset \cdots$ of $\Pi_p \setminus \{c_0\}$ by concentric zones around the removed circle $c_0$, adding one circle at a time while preserving the property of being \emph{good} (admitting no non-trivial rearrangement). At $p = 7$, his proof stalls in two independent ways:
+\begin{enumerate}
+\item \emph{Metric criticality.} For $\{p,3\}$ ($p \ge 7$), let $r_p$ be the face-inradius, $h_p$ the altitude of an equilateral triangle of side $2r_p$ in the dual triangulation $\{3,p\}$, and $\rho_p^*$ the critical polar radius at which the angular half-width excluded by a fixed neighbor equals $3\pi/p$ (Section~\ref{sec:setup}). For every $p \ge 8$ one has $\Delta_p := h_p - (r_p + \rho_p^*) < 0$ (Figure~\ref{fig:metric_gap}), and indeed $|h_p - \rho_p^*| < r_p$, which yields Bezdek's strict distance bound ($< r_p$) to an edge midpoint~\cite[p.~206]{Bezdek1979}. At $p = 7$ (dropping the subscript $7$), an exact algebraic identity gives $\Delta_7 = 0$, i.e., $h = r + \rho^*$ (Proposition~\ref{prop:identity}), weakening the strict distance bound to $\le r$ with equality at a unique tip point, so Bezdek's Lemma~2 cannot rule out touching configurations directly.
+\item \emph{Combinatorial deadlock.} In Bezdek's zone decomposition of $\{3,p\}$ for $p \ge 8$~\cite[p.~207]{Bezdek1979}, consecutive sites in $Z_m$ ($m \ge 2$) with two inner neighbors (type~$2$) are separated by runs of $p-6$ or $p-5$ sites with one inner neighbor (type~$1$), giving runs of length at least~$2$ (and length $p - 5 \ge 3$ in $Z_2$), which allows every run to close by Bezdek's Lemmas~1 and~2. At $p = 7$, Lemma~\ref{lem:zones} shows that the runs have length~$1$ or~$2$, obstructing the one-by-one joining order around every zone $Z_m$ ($m \ge 2$).
+\end{enumerate}
+
+\begin{figure}[ht]
+\centering
+\input{figures/fig2_metric_gap.tex}
+\caption{The metric gap $\Delta_p := h_p - (r_p + \rho_p^*)$ across hyperbolic regular trihedral tilings $\{p,3\}$ ($p \ge 7$). On the plotted range $7 \le p \le 14$ one has $\rho_p^* \le h_p$ (with $h_{14} = \rho_{14}^*$), so $\Delta_p = |h_p - \rho_p^*| - r_p$; for every $p \ge 8$, $\Delta_p < 0$ (together with $\rho_p^* < 2r_p < h_p + r_p$ for $p \ge 15$) gives Bezdek's strict distance inequality $|h_p - \rho_p^*| < r_p$. At $p = 7$ the gap vanishes identically ($\Delta_7 = 0$, Proposition~\ref{prop:identity}).}
+\label{fig:metric_gap}
+\end{figure}
+
+We overcome both obstructions simultaneously without any computer assistance. First, we prove $h = r + \rho^*$ via an algebraic identity in $\mathbb{Q}(\cos(\pi/7))$ and give a synthetic two-circles proof of the sharp disc inclusion (Lemma~\ref{lem:K2}), pinning any extremal rearranged circle at a unique \emph{tip} point $T$; a strict open-ball exclusion (Lemma~\ref{lem:L2b}) then yields a contradiction. Second, we prove a single nine-site closing lemma (Lemma~\ref{lem:3}) and show that the substitution rule $\sigma(1) = 112$, $\sigma(2) = 12$ generating the zones allows Lemma~\ref{lem:3} to close both types of arcs in every zone $Z_m$ without deadlock.
+
+\section{Setting and elementary hyperbolic lemmas}\label{sec:setup}
+
+We work in the hyperbolic plane $\HH^2$ of curvature $-1$ with hyperbolic distance $d(\cdot,\cdot)$, open balls $B(x,R) := \{y \in \HH^2 : d(x,y) < R\}$, closed balls $\overline{B}(x,R)$, and boundary circles $\partial B(x,R)$. Let $\{7,3\}$ be the regular heptagonal tiling of $\HH^2$ with three heptagons meeting at every vertex, and let $\CC := \Pi_7$ be the packing of open face-incircles of $\{7,3\}$ (Figure~\ref{fig:poincare}).
+
+\subsection{Constants and dual triangulation}
+Let $r$ be the common radius of the circles in $\CC$, and let $\alpha := 2\pi/7$. The centers of the circles in $\CC$---which we call \emph{sites}---are the vertices of the dual regular triangulation $\{3,7\}$, whose faces are equilateral hyperbolic triangles of side length $2r$ and vertex angle $\alpha$, with seven triangles meeting at each site. Distinct sites lie at distance at least $2r$, with equality if and only if they are adjacent in $\{3,7\}$. From the right triangle formed by a site, a midpoint of a side of $\{3,7\}$, and a vertex of $\{7,3\}$ (angles $\pi/7$, $\pi/3$, $\pi/2$), and the half-triangle of $\{3,7\}$ (angles $\pi/7$, $2\pi/7$, $\pi/2$), standard hyperbolic trigonometry gives
+\begin{equation}\label{eq:consts}
+\cosh r = \frac{1}{2\sin(\pi/7)}, \qquad
+\cosh 2r = 2\cosh^2 r - 1 = \frac{\cos\alpha}{1-\cos\alpha}, \qquad
+\cosh h = \frac{\cosh 2r}{\cosh r},
+\end{equation}
+where $h$ is the altitude of an equilateral triangle of $\{3,7\}$, and the circumradius $R_c$ of such a triangle (the covering radius of the set of sites) satisfies $\sinh R_c = \sinh r / \sin(\pi/3)$. In a triangle $\triangle uvw$ of $\{3,7\}$ with side midpoint $M := \midpt(u,v)$ and circumcenter $O$, the right triangle $\triangle uMw$ has hypotenuse $uw = 2r$ exceeding the leg $Mw = h$, while $O$ lies strictly inside the altitude segment $Mw$ and the right triangle $\triangle uMO$ has hypotenuse $uO = R_c$ exceeding the leg $uM = r$; hence
+\begin{equation}\label{eq:order}
+r < R_c < h < 2r.
+\end{equation}
+Numerically, $2r \approx 1.09055$, $h \approx 0.90380$, and $R_c \approx 0.62067$.
+
+About any site $v$, we use hyperbolic polar coordinates $(\rho,\theta)$ in which the seven neighbors of $v$ in $\{3,7\}$ sit at $\rho = 2r$ and $\theta = k\alpha$ ($k \in \mathbb{Z}/7\mathbb{Z}$). For $0 < \rho \le 2r$, define
+\begin{equation}\label{eq:beta}
+\beta(\rho) := \arccos\!\bigl(\coth(2r)\tanh(\rho/2)\bigr).
+\end{equation}
+Since $\coth(2r)\tanh r = \cosh(2r)/(\cosh(2r)+1) = \cos\alpha$ by~\eqref{eq:consts}, the function $\beta$ is strictly decreasing on $(0,2r]$ with $\lim_{\rho\to 0^+}\beta(\rho) = \pi/2$ and $\beta(2r) = \alpha$; in particular, $\beta(\rho) > \alpha$ for all $\rho \in (0,2r)$. Define the critical radius $\rho^* \in (0,2r)$ by $\beta(\rho^*) = 3\alpha/2 = 3\pi/7$, namely
+\begin{equation}\label{eq:rhostar}
+\rho^* := 2\operatorname{artanh}\!\bigl(\tanh(2r)\cos(3\pi/7)\bigr) \approx 0.35853.
+\end{equation}
+
+\begin{figure}[ht]
+\centering
+\input{figures/fig3_poincare_zones.tex}
+\caption{The face-incircle packing $\CC$ of $\{7,3\}$ and its dual triangulation $\{3,7\}$ in the Poincar\'e disc model (where congruent hyperbolic circles appear smaller toward the boundary), centered at the removed circle $c_0$. Zone $Z_1$ surrounds $c_0$; zone $Z_2$ consists of 7 type-$2$ circles (two neighbors in $Z_1$) alternating with pairs of type-$1$ circles (one neighbor in $Z_1$).}
+\label{fig:poincare}
+\end{figure}
+
+\subsection{Rearrangements, good sets, and neighbor profiles}
+Fix one circle $c_0 \in \CC$ (the \emph{vacancy}) and set $\SSet := \CC \setminus \{c_0\}$. We identify each circle of $\CC$ with its center (site). For a finite subset $s \subset \SSet$, a \emph{rearrangement} of $s$ is a family $X$ of $|s|$ open circles of radius $r$ which, together with the circles of $\SSet \setminus s$ (held fixed), forms a packing. A rearrangement $X$ is \emph{trivial} if $(\SSet \setminus s) \cup X$ is congruent to $\SSet$.
+
+\begin{lemma}\label{lem:trivial}
+A rearrangement $X$ of a finite subset $s \subset \SSet$ is trivial if and only if every circle of $X$ is inscribed in a face of $\{7,3\}$ (i.e., centered at a site of $\{3,7\}$).
+\end{lemma}
+
+\begin{proof}
+If every circle of $X$ is centered at a site, then $(\SSet \setminus s) \cup X$ consists of all sites of $\{3,7\}$ except one, which is congruent to $\SSet$ because the symmetry group of $\{7,3\}$ acts transitively on faces. Conversely, suppose $(\SSet \setminus s) \cup X = \phi(\SSet)$ for an isometry $\phi$ of $\HH^2$. Choose a triangle $\Delta$ of $\{3,7\}$ whose three vertices are fixed sites (so they belong to $\SSet \setminus s \subset \phi(\SSet)$). Then $\phi^{-1}(\Delta)$ is an equilateral triangle of side $2r$ whose vertices are sites of $\{3,7\}$, hence a triangle of $\{3,7\}$ (since distinct sites at distance $2r$ are adjacent). Because the symmetry group of $\{3,7\}$ acts transitively on flags (incident vertex--edge--face triples), $\phi$ is a symmetry of $\{3,7\}$; thus $\phi(\SSet)$ consists of all sites except $\phi(c_0)$, and every circle of $X$ is centered at a site.
+\end{proof}
+
+We say that $s \subset \SSet$ is \emph{good} if every rearrangement of $s$ is trivial, and that a circle $c \in \SSet \setminus s$ \emph{can be joined} to a good set $s$ if $s \cup \{c\}$ is good. Relative to a finite set $s \subset \SSet$ being rearranged, a site of $\{3,7\}$ is \emph{fixed} if it lies in $\SSet \setminus s$, and \emph{unfixed} if it lies in $s \cup \{c_0\}$ (note that $c_0$ is always unfixed and carries no fixed circle). A point $P \in \HH^2$ is \emph{admissible} if $d(P,f) \ge 2r$ for every fixed site $f$; every circle of a rearrangement has an admissible center, and distinct circles of a rearrangement have centers at distance at least $2r$. A point $P$ \emph{overlaps} a site $q$ if $d(P,q) < 2r$ (strictly); a circle of a rearrangement whose center overlaps $q$ is called an \emph{overlapper} of $q$.
+
+Relative to the current set of unfixed sites, we say that a site $v$ has \emph{profile $\tau_2$} (respectively \emph{$\tau_3$}, \emph{$\tau_4$}) if its unfixed neighbors in $\{3,7\}$ are precisely $2$ (respectively $3$, $4$) cyclically consecutive neighbors at angles $0,\alpha$ (respectively $0,\alpha,2\alpha$; $0,\alpha,2\alpha,3\alpha$), with all remaining neighbors of $v$ fixed.
+
+\subsection{Four local geometric lemmas}
+
+\begin{lemma}[Polar Lemma]\label{lem:polar}
+Let $P \ne v$ have polar coordinates $(\rho,\theta)$ about a site $v$ with $0 < \rho \le 2r$, and let $n$ be a neighbor of $v$ at angle $\varphi$ (more generally, any point at distance $2r$ from $v$ at angle $\varphi$). Then $d(P,n) < 2r$ if and only if $|\theta - \varphi| < \beta(\rho)$ (with angle difference taken in $[0,\pi]$), and equality $d(P,n) = 2r$ holds if and only if $|\theta - \varphi| = \beta(\rho)$.
+\end{lemma}
+
+\begin{proof}
+By the hyperbolic law of cosines in $\triangle vPn$,
+\[
+\cosh d(P,n) = \cosh\rho\cosh 2r - \sinh\rho\sinh 2r\cos(\theta-\varphi) < \cosh 2r
+\]
+holds if and only if
+\[
+\cos(\theta-\varphi) > \frac{(\cosh\rho - 1)\cosh 2r}{\sinh\rho\sinh 2r} = \coth(2r)\tanh(\rho/2) = \cos\beta(\rho).
+\]
+Since $\beta(\rho) \in [\alpha,\pi/2)$ and cosine is strictly decreasing on $[0,\pi]$, this is equivalent to $|\theta-\varphi| < \beta(\rho)$, with the same equivalence for equality.
+\end{proof}
+
+\begin{lemma}[Free-Arc Lemma]\label{lem:freearc}
+Let $P \ne v$ be an admissible point with $d(P,v) = \rho < 2r$, and write $\beta := \beta(\rho)$.
+\begin{enumerate}
+\item[(a)] If $v$ has zero unfixed neighbors, one unfixed neighbor, or two non-adjacent unfixed neighbors, then no such admissible $P$ exists. If $v$ has profile $\tau_2$, $\tau_3$, or $\tau_4$ (unfixed neighbors at $0,\dots,(k-1)\alpha$ for $k=2,3,4$), then $\theta \in [\beta-\alpha,\, k\alpha-\beta]$.
+\item[(b)] If $v$ has profile $\tau_3$ with unfixed neighbors $a,i,b$ at $0,\alpha,2\alpha$, then $P$ always overlaps $i$; $P$ overlaps $a$ if and only if $\theta < \beta$, and $P$ overlaps $b$ if and only if $\theta > 2\alpha-\beta$. In particular, $P$ overlaps at least one of $a$ and $b$. If $P$ overlaps only one of $a$ and $b$, then $\beta \le 3\alpha/2$, i.e., $\rho \ge \rho^*$.
+\item[(c)] If $v$ has profile $\tau_4$ with unfixed neighbors $a,i,j,b$ at $0,\alpha,2\alpha,3\alpha$, then $P$ overlaps $a,i,j,b$ according as $\theta < \beta$, $\theta < \alpha+\beta$, $\theta > 2\alpha-\beta$, $\theta > 3\alpha-\beta$, respectively. If $P$ overlaps neither $a$ nor $b$, then $\theta \in [\beta,\, 3\alpha-\beta]$ and $P$ overlaps both $i$ and $j$.
+\item[(d)] The site $v$ itself overlaps no neighbor of $v$. Consequently, if a site has at least two overlappers in a rearrangement, no circle of that rearrangement is centered at it.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:polar}, each fixed neighbor at angle $m\alpha$ excludes the open arc $(m\alpha-\beta,\, m\alpha+\beta)$. Since $\beta > \alpha$, the excluded arcs of consecutive fixed neighbors overlap.
+\begin{enumerate}
+\item[(a)] If all seven neighbors are fixed, the excluded arcs cover the full circle. If a single unfixed neighbor sits at $0$ with fixed neighbors at $\pm\alpha$, the remaining arc is $[\beta-\alpha,\, \alpha-\beta] = \emptyset$ because $\beta > \alpha$; the same holds around each isolated unfixed neighbor when two are non-adjacent. For $k \in \{2,3,4\}$ consecutive unfixed neighbors at $0,\dots,(k-1)\alpha$, the flanking fixed neighbors sit at $-\alpha$ and $k\alpha$, leaving precisely $[\beta-\alpha,\, k\alpha-\beta]$.
+\item[(b)] For $\theta \in [\beta-\alpha,\, 3\alpha-\beta]$, we have $|\theta-\alpha| \le 2\alpha-\beta < \beta$ (as $\beta > \alpha$), so $P$ overlaps $i$ by Lemma~\ref{lem:polar}. Since $\beta < \pi/2 = 7\alpha/4 < 2\alpha$, any $\theta \in [\beta-\alpha, 3\alpha-\beta]$ satisfies $\theta > -\beta$ and $2\alpha - \theta > -\beta$, hence $|\theta| < \beta \iff \theta < \beta$ and $|2\alpha-\theta| < \beta \iff \theta > 2\alpha-\beta$. Because $2\alpha - \beta < \beta$, at least one inequality holds. If only one holds, then either $\theta \ge \beta$ or $\theta \le 2\alpha-\beta$; combined with $\theta \in [\beta-\alpha, 3\alpha-\beta]$, this forces $\beta \le 3\alpha-\beta$ (equivalently $\beta-\alpha \le 2\alpha-\beta$), i.e., $\beta \le 3\alpha/2$, hence $\rho \ge \rho^*$.
+\item[(c)] For $\theta \in [\beta-\alpha,\, 4\alpha-\beta]$, the overlap conditions follow directly from Lemma~\ref{lem:polar} (noting $\beta < \pi/2 < 2\alpha$ and $4\alpha-\beta < \pi$). If $P$ overlaps neither $a$ nor $b$, then $\theta \in [\beta,\, 3\alpha-\beta]$; since $\beta > \alpha$, we have $2\alpha - \beta < \beta \le \theta \le 3\alpha - \beta < \alpha + \beta$, so $P$ overlaps both $i$ and $j$.
+\item[(d)] Every neighbor of $v$ lies at distance $2r$ from $v$, proving the first claim; and because distinct circles of a rearrangement have centers at distance at least $2r$, a circle centered at $v$ excludes every other point of $B(v,2r)$ from being a center of the rearrangement. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{lemma}[Edge Lemma]\label{lem:edge}
+Let $v,v'$ be adjacent sites of $\{3,7\}$ with a common neighbor $o$ that is fixed.
+\begin{enumerate}
+\item[(i)] Every admissible point $P$ overlapping both $v$ and $v'$ lies in the open half-plane bounded by the geodesic $vv'$ not containing $o$.
+\item[(ii)] Any two points $P,P'$ overlapping both $v$ and $v'$ and lying in the same open half-plane of $vv'$ satisfy $d(P,P') < 2r$.
+\end{enumerate}
+Consequently, at most one circle of a rearrangement overlaps both ends of such an edge $(v,v')$.
+\end{lemma}
+
+\begin{proof}
+(i) Since $P$ overlaps $v'$, $P \ne v$. Use polar coordinates $(\rho,\theta)$ about $v$ with $v'$ at angle $0$ and $o$ at $+\alpha$. Overlapping $v'$ gives $|\theta| < \beta(\rho)$, while admissibility against $o$ gives $|\theta-\alpha| \ge \beta(\rho)$. Since $\beta(\rho) \in (\alpha,\pi/2)$, this forces $-\pi/2 < -\beta(\rho) < \theta \le \alpha - \beta(\rho) < 0$, so $P$ lies strictly on the side of $vv'$ opposite $o$.
+
+(ii) The geodesic $vv'$ supports the hyperbolic convex hull $K$ of $\{v,v',P,P'\}$, so $v$ and $v'$ are vertices of $K$. If $P'$ lies in the closed triangle $\triangle vv'P$, then by convexity of $d(P,\cdot)$ along geodesics, $d(P,P') \le \max(d(P,v), d(P,v')) < 2r$; symmetrically if $P \in \triangle vv'P'$. Otherwise $v,v',P,P'$ are the vertices of a convex quadrilateral with $v,v'$ adjacent, say in cyclic order $v,v',Q_1,Q_2$ with $\{Q_1,Q_2\} = \{P,P'\}$. The diagonals $[v,Q_1]$ and $[v',Q_2]$ intersect at a point $x$, so by the triangle inequality,
+\begin{align*}
+2r + d(P,P') = d(v,v') + d(Q_1,Q_2) &\le d(v,x) + d(x,v') + d(Q_1,x) + d(x,Q_2) \\
+&= d(v,Q_1) + d(v',Q_2) < 4r,
+\end{align*}
+giving $d(P,P') < 2r$.
+\end{proof}
+
+\begin{lemma}[Reuleaux-Triangle Lemma]\label{lem:reuleaux}
+For any three mutually adjacent sites $u,v,w$ of $\{3,7\}$, any two points in the open intersection $B(u,2r) \cap B(v,2r) \cap B(w,2r)$ lie at distance strictly less than $2r$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal{R} := \overline{B}(u,2r) \cap \overline{B}(v,2r) \cap \overline{B}(w,2r)$. Its boundary consists of three circular arcs: the arc $\gamma_v$ of $\partial B(v,2r)$ from $u$ to $w$, and the symmetric arcs $\gamma_u$ and $\gamma_w$. Pick any $x' \in \mathcal{R}$. If $x' = v$, then $d(x',y) = 2r$ for all $y \in \gamma_v$. Otherwise, because $v$ lies on $\partial B(u,2r) \cap \partial B(w,2r)$ and hyperbolic discs are convex, the angle at $v$ between $x'$ and $u$ (and between $x'$ and $w$) is strictly less than $\pi/2$. In polar angles about $v$ with $u$ at $0$ and $w$ at $\alpha$, the ray $vx'$ therefore lies in $(\alpha-\pi/2,\,\pi/2)$, while $\gamma_v$ spans $[0,\alpha]$; in particular, no point of $\gamma_v$ lies opposite to $x'$ as seen from $v$. By the hyperbolic law of cosines at $v$, the distance $d(x',y)$ for $y \in \gamma_v$ increases strictly with the angular separation from $x'$ and thus attains its maximum at an endpoint $u$ or $w$, where $d(x',u), d(x',w) \le 2r$. The same holds on $\gamma_u$ and $\gamma_w$. Since $d(x',\cdot)$ is convex along geodesics, its maximum on the convex set $\mathcal{R}$ is attained on $\partial\mathcal{R}$, so $\diam\mathcal{R} \le 2r$. Finally, for any two distinct points $x,y$ in the open set $B(u,2r) \cap B(v,2r) \cap B(w,2r)$, extending the geodesic segment $xy$ in both directions to $\partial\mathcal{R}$ gives boundary points $x',y' \in \mathcal{R}$ with $d(x,y) < d(x',y') \le 2r$.
+\end{proof}
+
+\section{The exact \texorpdfstring{$p = 7$}{p = 7} identity and tip geometry}\label{sec:identity}
+
+We now prove the exact algebraic coincidence that distinguishes $\{7,3\}$ from $\{p,3\}$ for $p \ge 8$, and extract the sharp tip-disc and strict half-lens bounds.
+
+\begin{proposition}[Exact $p = 7$ identity]\label{prop:identity}
+In $\{7,3\}$, the altitude $h$, inradius $r$, and critical radius $\rho^*$ satisfy $h = r + \rho^*$.
+\end{proposition}
+
+\begin{proof}
+Set $\lambda := 2\cos(\pi/7) > 0$. Because $\zeta := e^{i\pi/7}$ satisfies $\zeta^6 - \zeta^5 + \zeta^4 - \zeta^3 + \zeta^2 - \zeta + 1 = 0$ and $\lambda = \zeta + \zeta^{-1}$, we have the cubic relation
+\begin{equation}\label{eq:cubic}
+\lambda^3 - \lambda^2 - 2\lambda + 1 = 0,
+\end{equation}
+together with $2\cos(2\pi/7) = \lambda^2 - 2$ and $2\cos(3\pi/7) = \lambda^3 - 3\lambda = \lambda^2 - \lambda - 1$. Since $4\sin^2(\pi/7) = 4 - \lambda^2$, equation~\eqref{eq:consts} yields
+\[
+\cosh r = \frac{1}{\sqrt{4-\lambda^2}}, \qquad
+\sinh r = \frac{\sqrt{\lambda^2-3}}{\sqrt{4-\lambda^2}}, \qquad
+\cosh 2r = \frac{\lambda^2-2}{4-\lambda^2}, \qquad
+\sinh 2r = \frac{2\sqrt{\lambda^2-3}}{4-\lambda^2}.
+\]
+Hence $\cosh h = \cosh(2r)/\cosh r = (\lambda^2-2)/\sqrt{4-\lambda^2}$, and from $(\lambda^2-2)^2 - (4-\lambda^2) = \lambda^2(\lambda^2-3)$ we obtain $\sinh h = \lambda\sqrt{\lambda^2-3}/\sqrt{4-\lambda^2} = \lambda\sinh r$. Using~\eqref{eq:cubic} ($\lambda^3 - \lambda^2 = 2\lambda - 1$),
+\begin{align*}
+\cosh(h-r) &= \cosh h\cosh r - \sinh h\sinh r = \frac{(\lambda^2-2) - \lambda(\lambda^2-3)}{4-\lambda^2} = \frac{\lambda - 1}{4-\lambda^2}, \\
+\sinh(h-r) &= \sinh h\cosh r - \cosh h\sinh r = \frac{(\lambda - (\lambda^2-2))\sqrt{\lambda^2-3}}{4-\lambda^2} = \frac{(2+\lambda-\lambda^2)\sqrt{\lambda^2-3}}{4-\lambda^2}.
+\end{align*}
+Since $\cosh(h-r) + 1 = (3 + \lambda - \lambda^2)/(4 - \lambda^2)$, the half-angle identity $\tanh(x/2) = \sinh x/(\cosh x + 1)$ gives
+\begin{align*}
+\tanh\frac{h-r}{2} &= \frac{(2+\lambda-\lambda^2)\sqrt{\lambda^2-3}}{3+\lambda-\lambda^2}, \\
+\tanh\frac{\rho^*}{2} &= \tanh(2r)\cos\frac{3\pi}{7} = \frac{(\lambda^2-\lambda-1)\sqrt{\lambda^2-3}}{\lambda^2-2}.
+\end{align*}
+Cross-multiplying the rational factors gives
+\[
+(2+\lambda-\lambda^2)(\lambda^2-2) - (3+\lambda-\lambda^2)(\lambda^2-\lambda-1) = -(\lambda^3 - \lambda^2 - 2\lambda + 1) = 0
+\]
+by~\eqref{eq:cubic}. Thus $\tanh((h-r)/2) = \tanh(\rho^*/2)$, and injectivity of $\tanh$ yields $h - r = \rho^*$, i.e., $h = r + \rho^*$.
+\end{proof}
+
+\subsection{Tip points and the synthetic Tip-Disc Lemma}
+Let $v$ be a site with four consecutive neighbors $n_0,n_1,n_2,n_3$ at polar angles $0,\alpha,2\alpha,3\alpha$ about $v$. Let $M := \midpt(n_1,n_2)$ be the midpoint of the edge $n_1 n_2$, which sits at polar coordinates $(h,\,3\alpha/2)$ about $v$. Define the \emph{tip point}
+\[
+\tip(v;\,n_1,n_2) := (\rho^*,\, 3\alpha/2)
+\]
+in polar coordinates about $v$, i.e., the point at distance $\rho^*$ from $v$ along the altitude ray $vM$ (Figure~\ref{fig:tip}). By Proposition~\ref{prop:identity}, $d(\tip(v;n_1,n_2), M) = h - \rho^* = r$. By Lemma~\ref{lem:polar} with $\beta(\rho^*) = 3\alpha/2$, we have $d(\tip(v;n_1,n_2), n_0) = d(\tip(v;n_1,n_2), n_3) = 2r$. Finally, since $\triangle \tip(v;n_1,n_2)\,M\,n_1$ has a right angle at $M$ with both legs of length $r$, the hyperbolic Pythagorean theorem gives
+\begin{equation}\label{eq:tip_n1}
+d(\tip(v;n_1,n_2),\, n_1) = d(\tip(v;n_1,n_2),\, n_2) = \operatorname{arccosh}(\cosh^2 r) < 2r
+\end{equation}
+(since $\cosh^2 r < 2\cosh^2 r - 1 = \cosh 2r$).
+
+\begin{lemma}[Tip-Disc Lemma]\label{lem:K2}
+Let $v$ have consecutive neighbors $n_0,n_1,n_2,n_3$ at angles $0,\alpha,2\alpha,3\alpha$ and set $M := \midpt(n_1,n_2)$ and $T := \tip(v;n_1,n_2)$. Define the polar region
+\[
+K_2 := \{(\rho,\theta) : 0 < \rho < 2r,\; \theta \in [\beta(\rho),\, 3\alpha - \beta(\rho)]\}
+\]
+about $v$. Then every point $P \in K_2$ satisfies $d(P, M) \le r$, with equality if and only if $P = T$ (Figure~\ref{fig:tip}). Symmetrically (by reflection across the ray $v n_1$, or rotation by $-\alpha$), if $0 < \rho < 2r$ and $\theta \in [\beta(\rho)-\alpha,\, 2\alpha-\beta(\rho)]$, then $d(P,\midpt(n_0,n_1)) \le r$, with equality if and only if $P = \tip(v;n_0,n_1)$.
+\end{lemma}
+
+\begin{proof}
+Since $\beta(\rho) > 3\alpha/2$ for $\rho < \rho^*$, the slice of $K_2$ at radius $\rho$ is empty for $\rho < \rho^*$ and consists of the single point $T = (\rho^*, 3\alpha/2)$ at $\rho = \rho^*$, where $d(T,M) = r$. Fix $\rho \in (\rho^*, 2r)$. By the hyperbolic law of cosines in $\triangle vPM$, the distance $d(P,M)$ is an even, strictly increasing function of $|\theta - 3\alpha/2| \in [0,\pi]$. Hence its maximum over $\theta \in [\beta(\rho),\,3\alpha-\beta(\rho)]$ is attained at the endpoints, and by symmetry across the line $vM$ it suffices to show that $d(P(\rho), M) < r$ for $P(\rho) := (\rho,\beta(\rho))$ and all $\rho \in (\rho^*, 2r)$.
+
+By Lemma~\ref{lem:polar} (equality case for $0 < \rho \le 2r$), every point $P(\rho)$ lies on $\Gamma := \partial B(n_0,2r)$, with $P(0) := v$ and $P(2r) = n_1$ also on $\Gamma$. Measure the signed central angle $\phi(X) \in (-\pi,\pi]$ of $X \in \Gamma$ about $n_0$ from the ray $\overrightarrow{n_0 v}$, positive on the $n_1$-side. Because $0 < \beta(\rho) < \pi/2$, $P(\rho)$ lies on the $n_1$-side for $\rho \in (0,2r]$, and the isosceles triangle $\triangle v n_0 P(\rho)$ (legs $2r$, base $\rho$) satisfies $\sin(\phi(P(\rho))/2) = \sinh(\rho/2)/\sinh(2r)$. Thus $\phi(P(\rho))$ increases strictly from $\phi(v) = 0$ through $\phi(T) \in (0,\alpha)$ to $\phi(n_1) = \alpha = 2\pi/7 < \pi$. In particular, $\Gamma \setminus \{T, n_1\}$ splits into the open arc $\gamma_1 := \{P(\rho) : \rho \in (\rho^*, 2r)\} = \{X \in \Gamma : \phi(T) < \phi(X) < \alpha\}$ and the complementary open arc $\gamma_2$, which contains $v$ ($\phi(v) = 0$).
+
+Now consider $\partial B(M,r)$. Note that $n_0 \ne M$ because $d_0 := d(n_0, M) \ge d(n_0, n_1) - d(n_1, M) = r > 0$. For $X \in \Gamma$ at signed angle $\psi \in (-\pi,\pi]$ about $n_0$ from the ray $\overrightarrow{n_0 M}$, the hyperbolic law of cosines gives
+\[
+\cosh d(X, M) = \cosh(2r)\cosh d_0 - \sinh(2r)\sinh d_0 \cos\psi.
+\]
+Both $T = P(\rho^*)$ and $n_1 = P(2r)$ lie on $\Gamma \cap \partial B(M,r)$ (as $d(T,M) = d(n_1,M) = r$) and are distinct ($\rho^* < 2r$), so they occur at $\psi = \pm \psi_0$ for a unique $\psi_0 \in (0,\pi)$. Consequently, the two open arcs of $\Gamma \setminus \{T, n_1\}$ are precisely $\{X \in \Gamma : \cos\psi > \cos\psi_0\} = \Gamma \cap B(M,r)$ and $\{X \in \Gamma : \cos\psi < \cos\psi_0\} = \Gamma \setminus \overline{B}(M,r)$. Since $v \in \gamma_2$ satisfies $d(v,M) = h = r + \rho^* > r$, we have $\gamma_2 = \Gamma \setminus \overline{B}(M,r)$ and therefore $\gamma_1 = \Gamma \cap B(M,r)$. That is, $d(P(\rho), M) < r$ for all $\rho \in (\rho^*, 2r)$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\input{figures/fig4_tip_geometry.tex}
+\caption{Exact Poincar\'e-disc geometry about a site $v$ at the origin. The boundary circles $\partial B(n_0,2r)$ (red) and $\partial B(M,r)$ (blue) intersect transversely at $T = \tip(v;n_1,n_2)$ and at $n_1$. Because $v$ lies on the complementary arc of $\partial B(n_0,2r)$ (thick red) at distance $h = r + \rho^* > r$ from $M$, the open arc $\{P(\rho) : \rho \in (\rho^*, 2r)\}$ (thick green) lies strictly inside $B(M,r)$, forcing $K_2$ (shaded green) into $\overline{B}(M,r)$ with unique boundary contact at~$T$.}
+\label{fig:tip}
+\end{figure}
+
+\begin{lemma}[Strict Half-Lens Bound]\label{lem:L2b}
+Suppose a site $v$ has profile $\tau_3$ with unfixed neighbors $a,i,b$ at $0,\alpha,2\alpha$ and set $T := \tip(v;i,b)$. Then every admissible point $Y$ overlapping both $a$ and $v$ satisfies $d(Y, T) < 2r$.
+\end{lemma}
+
+\begin{proof}
+Since $v$ has profile $\tau_3$, the common neighbor of $a$ and $v$ at angle $-\alpha$ is fixed. By Lemma~\ref{lem:edge}(i), $Y$ lies in the open half-lens $H := B(a,2r) \cap B(v,2r) \cap H^+$, where $H^+$ is the open half-plane of $av$ containing $i$. The closure $\cl(H)$ is convex, bounded by the geodesic segment $[a,v]$, the arc $\gamma_v$ of $\partial B(v,2r)$ from $a$ to $i$, and the arc $\gamma_a$ of $\partial B(a,2r)$ from $v$ to $i$. We evaluate $d(T,\cdot)$ on each boundary piece:
+\begin{itemize}
+\item On $[a,v]$: $d(T,a) = 2r$ and $d(T,v) = \rho^* < 2r$; by convexity of $d(T,\cdot)$ along geodesics, $d(T,x) < 2r$ for every $x \in [a,v] \setminus \{a\}$.
+\item On $\gamma_v$: points lie at polar coordinates $(2r,\varphi)$ about $v$ with $\varphi \in [0,\alpha]$, while $T$ is at $(\rho^*,3\alpha/2)$. Since $3\alpha/2 - \varphi \in [\alpha/2,\,3\alpha/2] \subset (0,\pi)$, the distance $d(T,x)$ increases strictly as $\varphi$ decreases, reaching $d(T,a) = 2r$ only at $\varphi = 0$ and strictly less elsewhere.
+\item On $\gamma_a$: $T$ lies at distance $2r$ from $a$, while $v$ and $i$ also lie on $\partial B(a,2r)$. In the isosceles triangles $\triangle aTv$ (legs $2r$, base $\rho^* < 2r$) and $\triangle aTi$ (legs $2r$, base $d(T,i) < 2r$ by~\eqref{eq:tip_n1}), the apex angles at $a$ are strictly less than $\alpha < \pi/2$ (as each base is $< 2r$, the side of an equilateral triangle of angle $\alpha$). Hence no point of $\gamma_a$ lies opposite to $T$ as seen from $a$; by the law of cosines at $a$, $d(T,x) \le \max(d(T,v), d(T,i)) < 2r$ for all $x \in \gamma_a$.
+\end{itemize}
+Thus $\cl(H) \subset \overline{B}(T,2r)$ and touches $\partial B(T,2r)$ only at $a \notin H$. Extending any geodesic through $Y \in H$ to two boundary points of $\cl(H)$ (which cannot both equal $a$) and applying convexity of $d(T,\cdot)$ gives $d(Y,T) < 2r$.
+\end{proof}
+
+\section{Good sets and the joining lemmas}\label{sec:joining}
+
+We begin with the bridge and deletion remarks of Bezdek~\cite[p.~204]{Bezdek1979}, made completely explicit for $\{7,3\}$.
+
+\begin{lemma}[Bridge and Deletion Remarks]\label{lem:bridge}
+Let $s \subset \SSet$ be a finite good set and $c \in \SSet \setminus s$.
+\begin{enumerate}
+\item[(a)] In any non-trivial rearrangement $X$ of a finite subset $s' \subset \SSet$, at least two circles of $X$ are not centered at sites of $\{3,7\}$. In particular, every singleton $\{c\} \subset \SSet$ is good.
+\item[(b)] If $c$ cannot be joined to $s$, then in every non-trivial rearrangement $X$ of $s \cup \{c\}$, at least two circles of $X$ overlap $c$.
+\item[(c)] Every subset of a good set is good. Call a site $q \in s \cup \{c\}$ \emph{qualifying} (for joining $c$ to $s$) if $(s \cup \{c\}) \setminus \{q\}$ is good. If $c$ cannot be joined to $s$, then in every non-trivial rearrangement of $s \cup \{c\}$, every qualifying site $q$ has at least two overlappers and carries no circle centered at~$q$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Suppose for contradiction that all circles of $X$ except at most one circle $Y$ are centered at sites. Then all sites of $\{3,7\}$ are occupied by either fixed circles of $\SSet \setminus s'$ or inscribed circles of $X$, except for exactly two empty sites (one from the vacancy $c_0$ and one from the remaining circle $Y$). Since the covering radius of $\{3,7\}$ satisfies $R_c < h < 2r$ by~\eqref{eq:order}, the center of $Y$ lies at distance at most $R_c < 2r$ from some site $F$. Because $Y$ overlaps no occupied circle, $F$ must be one of the two empty sites. Treating all occupied sites as fixed, $F$ has at most one unoccupied neighbor (the other empty site). By Lemma~\ref{lem:freearc}(a), no point $P \ne F$ with $d(P,F) < 2r$ avoids overlapping all occupied neighbors of $F$; hence $Y$ is centered at $F$, and $X$ is trivial by Lemma~\ref{lem:trivial}, a contradiction. For $s' = \{c\}$, $|X| = 1 < 2$, so $\{c\}$ is good.
+
+(b) Suppose $X$ is a non-trivial rearrangement of $s \cup \{c\}$. If no circle of $X$ overlaps $c$, then holding $c$ fixed, any $|s|$ circles of $X$ form a rearrangement of $s$; since $s$ is good, all $|s|$ of them are centered at sites (Lemma~\ref{lem:trivial}). Applying this to two different subsets of size $|s|$ (possible when $|s| \ge 1$; the case $s = \emptyset$ is covered by~(a)) shows every circle of $X$ is centered at a site, contradicting non-triviality. If exactly one circle $Y \in X$ overlaps $c$, then $X \setminus \{Y\}$ (with $c$ held fixed) is a rearrangement of $s$, hence every circle of $X \setminus \{Y\}$ is centered at a site; then $Y$ is the only circle of $X$ possibly not centered at a site, contradicting~(a).
+
+(c) Any non-trivial rearrangement of $s' \subset s$, together with the circles of $s \setminus s'$ held fixed, is a non-trivial rearrangement of $s$. Applying~(b) to $s' := (s \cup \{c\}) \setminus \{q\}$ with $q$ in the role of $c$ shows that $q$ has at least two overlappers; by Lemma~\ref{lem:freearc}(d), no circle is centered at $q$.
+\end{proof}
+
+\begin{remark}[$\tau_3$ Edge-Count]\label{rem:count}
+Suppose a qualifying site $q$ has profile $\tau_3$ with consecutive unfixed neighbors $a,i,b$ in a non-trivial rearrangement $X$. Since the common neighbor of $a,q$ other than $i$ is fixed, and likewise for $q,b$, Lemma~\ref{lem:edge} shows that each edge $(a,q)$ and $(q,b)$ carries at most one overlapper of both its endpoints. By Lemma~\ref{lem:freearc}(b), every overlapper of $q$ overlaps $a$ or $b$, while by Lemma~\ref{lem:bridge}(c), $q$ has at least two overlappers. If a single overlapper overlapped both $a$ and $b$, then by Lemma~\ref{lem:edge} no other circle could overlap $(a,q)$ or $(q,b)$, leaving $q$ with at most one overlapper, a contradiction. Hence $q$ has \emph{exactly two} overlappers: one overlapping $(a,q)$ but not $b$, and the other overlapping $(q,b)$ but not $a$.
+\end{remark}
+
+We now establish the analogues of Bezdek's Lemmas~1 and~2 at $p = 7$, followed by our unified nine-site closing lemma.
+
+\begin{lemma}[Joining with at most two unfixed neighbors]\label{lem:1}
+Let $s \subset \SSet$ be good and $c \in \SSet \setminus s$. If $c$ has at most two unfixed neighbors (relative to $s \cup \{c\}$), then $c$ can be joined to $s$.
+\end{lemma}
+
+\begin{proof}
+Suppose $c$ cannot be joined to $s$, and take a non-trivial rearrangement $X$ of $s \cup \{c\}$. By Lemma~\ref{lem:bridge}(b) and Lemma~\ref{lem:freearc}(d), $c$ has at least two overlappers in $X$, none centered at $c$. If $c$ has zero unfixed neighbors, one unfixed neighbor, or two non-adjacent unfixed neighbors, Lemma~\ref{lem:freearc}(a) rules out any overlapper. If $c$ has two adjacent unfixed neighbors $a,i$ (profile $\tau_2$ at angles $0,\alpha$), then by Lemma~\ref{lem:freearc}(a) every overlapper of $c$ has $\theta \in [\beta-\alpha,\,2\alpha-\beta] \subset (-\beta,\beta)$ (since $\beta > \alpha$), hence overlaps $a$ by Lemma~\ref{lem:polar}. Because the neighbor of $c$ at $-\alpha$ is a fixed common neighbor of $c$ and $a$, Lemma~\ref{lem:edge} allows at most one overlapper of $(c,a)$, a contradiction.
+\end{proof}
+
+\begin{lemma}[Profile-$\tau_3$ joining lemma]\label{lem:2}
+Let $s \subset \SSet$ be good and $c \in \SSet \setminus s$. Suppose $c$ has profile $\tau_3$ with consecutive unfixed neighbors $c_1, c_2, c_3$ (at $0,\alpha,2\alpha$) such that $c_1, c_3 \in s$ (so $c_1, c_3 \ne c_0$). Let $c_4$ (respectively $c_5$) be the other common neighbor of $c_1, c_2$ (respectively $c_2, c_3$). If all unfixed neighbors of $c_1$ lie in $\{c_4, c_2, c\}$ and all unfixed neighbors of $c_3$ lie in $\{c, c_2, c_5\}$, then $c$ can be joined to $s$.
+\end{lemma}
+
+\begin{proof}
+Suppose $c$ cannot be joined to $s$, and take a non-trivial rearrangement $X$ of $s \cup \{c\}$. Since $c_1, c_3 \in s$, the sets $s \setminus \{c_1\}$ and $s \setminus \{c_3\}$ are good (Lemma~\ref{lem:bridge}(c)), and relative to $(s \setminus \{c_1\}) \cup \{c\}$ the site $c$ has at most two unfixed neighbors ($c_2, c_3$), so $c$ can be joined to $s \setminus \{c_1\}$ by Lemma~\ref{lem:1}; thus $c_1$ qualifies, and symmetrically $c_3$ qualifies. If $c_4$ were fixed, then $c_1$ would have at most two unfixed neighbors and hence at most one overlapper by the proof of Lemma~\ref{lem:1}, contradicting Lemma~\ref{lem:bridge}(c). Thus $c_4$ (and symmetrically $c_5$) is unfixed, so $c, c_1, c_3$ all have profile $\tau_3$.
+
+Applying Remark~\ref{rem:count} at $c$, $c_1$, and $c_3$, we obtain overlappers:
+\begin{itemize}
+\item at $c$: $Z$ on $(c_1,c)$ only and $W$ on $(c,c_3)$ only;
+\item at $c_1$: $Y_1$ on $(c_4,c_1)$ only and $Z$ (the unique circle on $(c_1,c)$), so $Z$ does not overlap $c_4$;
+\item at $c_3$: $W$ (the unique circle on $(c,c_3)$) and $Y_2$ on $(c_3,c_5)$ only, so $W$ does not overlap $c_5$.
+\end{itemize}
+Set $M := \midpt(c_2, c)$. In polar coordinates about $c_1$ (with $c_4, c_2, c$ at $0,\alpha,2\alpha$), $Z$ overlaps $c$ but not $c_4$, so $\theta \in [\beta,\, 3\alpha-\beta]$ by Lemma~\ref{lem:freearc}(a)--(b); Lemma~\ref{lem:K2} gives $d(Z,M) \le r$, with equality only at $T := \tip(c_1; c_2, c)$. In polar coordinates about $c_3$ (with $c, c_2, c_5$ at $0,\alpha,2\alpha$), $W$ overlaps $c$ but not $c_5$, so $\theta \in [\beta-\alpha,\, 2\alpha-\beta]$; Lemma~\ref{lem:K2} (mirror form) gives $d(W,M) \le r$. Since $Z \ne W$,
+\[
+2r \le d(Z,W) \le d(Z,M) + d(M,W) \le 2r,
+\]
+forcing $d(Z,M) = r$ and hence $Z = T$. Now $Y_1$ is admissible and overlaps both $c_4$ and $c_1$; since $c_1$ has profile $\tau_3$ with neighbors $c_4, c_2, c$, Lemma~\ref{lem:L2b} yields $d(Y_1, Z) = d(Y_1, T) < 2r$. Yet $Y_1 \ne Z$ (as $Y_1$ overlaps $c_4$ and $Z$ does not), contradicting that $X$ is a packing.
+\end{proof}
+
+Note that in Lemma~\ref{lem:2}, $c_2$ may be the vacancy $c_0$ (used to close zone $Z_1$). We now prove the single nine-site closing lemma that resolves the $p = 7$ combinatorial bottleneck where $c_3$ has profile $\tau_4$ (four unfixed neighbors).
+
+\begin{lemma}[Nine-site closing lemma]\label{lem:3}
+Let $s \subset \SSet$ be good and $c \in \SSet \setminus s$. Let $c, c_1, \dots, c_8$ be nine distinct sites of $\{3,7\}$ such that $c_4, c_1, c, c_3, c_5$ are five consecutive neighbors of $c_2$ in cyclic order, $c_2, c_3, c_6, c_7, c_8$ are five consecutive neighbors of $c_5$ in cyclic order, and consecutive vertices along the path $c_4, c_1, c, c_3, c_6, c_7, c_8$ are adjacent (see Figure~\ref{fig:zones}). Assume $c_1, c_3, c_6, c_7 \in s$ (so none is $c_0$), that $c_2$ and $c_5$ are unfixed relative to $s \cup \{c\}$, and that relative to $s \cup \{c\}$ the unfixed neighbors of $c$, $c_1$, $c_3$, $c_6$, and $c_7$ lie in $\{c_1,c_2,c_3\}$, $\{c_4,c_2,c\}$, $\{c,c_2,c_5,c_6\}$, $\{c_3,c_5,c_7\}$, and $\{c_6,c_5,c_8\}$, respectively. Then $c$ can be joined to $s$.
+\end{lemma}
+
+\begin{proof}
+Suppose $c$ cannot be joined to $s$, and take a non-trivial rearrangement $X$ of $s \cup \{c\}$. We first list qualifying sites (all belonging to $s$, using Lemma~\ref{lem:bridge}(c)):
+\begin{itemize}
+\item $c_1$ and $c_3$ qualify by Lemma~\ref{lem:1} (removing either leaves $c$ with at most two unfixed neighbors).
+\item $c_6$ qualifies: in $(s \setminus \{c_6\}) \cup \{c\}$, $c$ has consecutive unfixed neighbors $c_1, c_2, c_3$ and the unfixed neighbors of $c_3$ lie in $\{c, c_2, c_5\}$, so $c$ can be joined to $s \setminus \{c_6\}$ by Lemma~\ref{lem:2}.
+\item $c_7$ qualifies: first join $c$ to $s \setminus \{c_6, c_7\}$ by Lemma~\ref{lem:2} (as above), then join $c_6$ by Lemma~\ref{lem:1} (its only remaining unfixed neighbors are $c_3$ and $c_5$).
+\end{itemize}
+If $c_4$ (respectively $c_8$) were fixed, then $c_1$ (respectively $c_7$) would have at most two unfixed neighbors and hence at most one overlapper by the proof of Lemma~\ref{lem:1}, contradicting Lemma~\ref{lem:bridge}(c). Thus $c_4, c_8$ are unfixed, so $c, c_1, c_6, c_7$ all have profile $\tau_3$, and $c_3$ has profile $\tau_4$ (with consecutive unfixed neighbors $c, c_2, c_5, c_6$ at $0,\alpha,2\alpha,3\alpha$).
+
+\emph{Step 1 (Edge counts).} By Remark~\ref{rem:count} at $c_1, c, c_6, c_7$, there exist overlappers $Y_1$ on $(c_4,c_1)$ only, $Z$ on $(c_1,c)$ only, $W$ on $(c,c_3)$ only, $E$ on $(c_3,c_6)$ only, $V_1$ on $(c_6,c_7)$ only, and $V_2$ on $(c_7,c_8)$ only. (Equality $W = E$ is not yet ruled out.)
+
+\emph{Step 2 ($W$ overlaps $c_5$).} Suppose not. In polar coordinates about $c_3$ ($c,c_2,c_5,c_6$ at $0,\alpha,2\alpha,3\alpha$), $W$ overlaps $c$ ($\theta < \beta$) and not $c_5$ ($\theta \le 2\alpha-\beta$), while $\theta \in [\beta-\alpha,\,4\alpha-\beta]$ by Lemma~\ref{lem:freearc}(a). Thus $\theta \in [\beta-\alpha,\,2\alpha-\beta]$, so Lemma~\ref{lem:K2} (mirror form) gives $d(W, M_1) \le r$ where $M_1 := \midpt(c, c_2)$. About $c_1$ ($c_4, c_2, c$ at $0,\alpha,2\alpha$), $Z$ overlaps $c$ and not $c_4$, so Lemma~\ref{lem:K2} gives $d(Z, M_1) \le r$ with equality only at $T_1 := \tip(c_1; c_2, c)$. Since $Z \ne W$, $d(Z,W) \ge 2r$ forces $Z = T_1$; Lemma~\ref{lem:L2b} at $c_1$ then gives $d(Y_1, Z) < 2r$ with $Y_1 \ne Z$, a contradiction.
+
+\emph{Step 3 ($E$ overlaps $c_2$).} Suppose not. About $c_3$, $E$ overlaps $c_6$ ($\theta > 3\alpha-\beta$) and not $c_2$ ($\theta \ge \alpha+\beta$), so $\theta \in [\alpha+\beta,\,4\alpha-\beta]$; shifting angles by $-\alpha$, Lemma~\ref{lem:K2} gives $d(E, M_2) \le r$ where $M_2 := \midpt(c_5, c_6)$. About $c_7$ ($c_8, c_5, c_6$ at $0,\alpha,2\alpha$), $V_1$ overlaps $c_6$ and not $c_8$, so Lemma~\ref{lem:K2} gives $d(V_1, M_2) \le r$ with equality only at $T_2 := \tip(c_7; c_5, c_6)$. Since $V_1 \ne E$ (as $V_1$ overlaps $c_7$ and $E$ does not), $d(V_1, E) \ge 2r$ forces $V_1 = T_2$; Lemma~\ref{lem:L2b} at $c_7$ gives $d(V_2, V_1) < 2r$ with $V_2 \ne V_1$, a contradiction.
+
+\emph{Step 4 ($W = E$).} By Lemma~\ref{lem:freearc}(b) at $c$ and Step~2, $W$ overlaps $c_2, c_3, c_5$. By Lemma~\ref{lem:freearc}(b) at $c_6$ and Step~3, $E$ overlaps $c_2, c_3, c_5$. Since $c_2, c_3, c_5$ are mutually adjacent, Lemma~\ref{lem:reuleaux} gives $d(W,E) < 2r$ unless $W = E$; hence $W = E$.
+
+\emph{Step 5 (Contradiction at $c_3$).} Because $c_3$ qualifies, it has a second overlapper $G \ne W$ in $X$. Since $W = E$ is the unique overlapper on $(c,c_3)$ and also on $(c_3,c_6)$, $G$ overlaps neither $c$ nor $c_6$. By Lemma~\ref{lem:freearc}(c) at the $\tau_4$ site $c_3$, $G$ overlaps both $c_2$ and $c_5$. Thus $G$ and $W$ both lie in $B(c_2,2r) \cap B(c_3,2r) \cap B(c_5,2r)$, so $d(G,W) < 2r$ by Lemma~\ref{lem:reuleaux}, a contradiction.
+\end{proof}
+
+\section{Zone structure, proof of \texorpdfstring{Theorem~\ref{thm:main}}{Theorem 1.1}, and proof of \texorpdfstring{Corollary~\ref{cor:order}}{Corollary 1.2}}\label{sec:zones}
+
+Following Bezdek~\cite[p.~206]{Bezdek1979}, define the $m$-th \emph{zone} $Z_m$ of $c_0$ inductively by $Z_0 := \{c_0\}$ and $Z_m := \{x \in \SSet : d_{\{3,7\}}(x, c_0) = m\}$ (the sites at graph distance $m$ from $c_0$ in $\{3,7\}$), and set $U_n := Z_1 \cup \dots \cup Z_n$.
+
+\begin{lemma}[Zone Substitution Lemma]\label{lem:zones}
+For every $m \ge 1$, the zone $Z_m$ forms a simple cycle in $\{3,7\}$ (the boundary of a convex polygon $P_m$ formed by all triangles of $\{3,7\}$ whose vertices lie in $Z_0 \cup \dots \cup Z_m$). Every site $v \in Z_m$ has $i \in \{1,2\}$ consecutive neighbors in $Z_{m-1}$ (called \emph{type~$1$} or \emph{type~$2$}), two ring neighbors in $Z_m$, and $5 - i$ consecutive neighbors in $Z_{m+1}$ whose two endpoints are shared with the two ring neighbors of $v$. Writing $w_m$ for the cyclic word of types ($1$ or $2$) along $Z_m$, we have $w_1 = 1^7$ and $w_{m+1} = \sigma(w_m)$, where $\sigma(1) = 1\,1\,2$ and $\sigma(2) = 1\,2$.
+
+Consequently:
+\begin{enumerate}
+\item[(a)] For $m \ge 2$, no two $2$'s are adjacent in $w_m$, and maximal runs of $1$'s have length~$1$ (a \emph{single} $\mathsf{S}$, arising from a $2$ in $Z_{m-1}$) or length~$2$ (a \emph{double} $\mathsf{D}$, arising from a $1$ in $Z_{m-1}$).
+\item[(b)] $w_2 = (1\,1\,2)^7$ (all doubles) and $w_3 = (1\,1\,2\,1\,1\,2\,1\,2)^7$ (every arc between consecutive singles has two doubles, $\mathsf{S\,D\,D\,S}$).
+\item[(c)] For every $m \ge 4$, the cyclic sequence of arcs between consecutive singles in $Z_m$ corresponds to the letters of $w_{m-2}$: each $1$ gives an $\mathsf{S\,D\,D\,S}$ arc and each $2$ gives an $\mathsf{S\,D\,S}$ arc. In particular, no two $\mathsf{S\,D\,S}$ arcs are adjacent in $Z_m$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $V_1$ be the union of the seven triangles of $\{3,7\}$ meeting at $c_0$, and let $V_{m+1}$ be obtained from $V_m$ by adding all triangles of $\{3,7\}$ sharing at least one vertex with $V_m$. By induction on $m$, we show that $V_m$ is a simple polygon $P_m$ whose boundary vertices are the sites of $Z_m$ in cyclic order, with each vertex $v \in Z_m$ lying in $i + 1 \in \{2,3\}$ triangles of $V_m$ (corresponding to $i \in \{1,2\}$ consecutive neighbors in $Z_{m-1}$). For $m = 1$, $V_1$ is a regular heptagon of interior angle $2\alpha = 4\pi/7 < \pi$, and $w_1 = 1^7$. Given the claim for $m$, every interior angle of $P_m$ equals $(i+1)\alpha \in \{4\pi/7,\, 6\pi/7\}$, which is strictly less than $\pi$; hence $P_m$ is locally convex, and therefore a convex simple closed polygon in $\HH^2$.
+
+Around each boundary vertex $v \in Z_m$ with $i \in \{1,2\}$ inner neighbors, the cyclic rotation of seven neighbors in $\{3,7\}$ reads: left ring neighbor $u$, the $i$ inner neighbors in $Z_{m-1}$, right ring neighbor $u'$, and (by convexity of $P_m$) $5 - i$ outer neighbors outside $V_m$. Adding the $6 - i$ triangles outside $P_m$ incident to $v$ forms a fan whose first and last outer vertices are the third vertices of the outer triangles on $vu'$ and $vu$, shared with $u'$ and $u$ (hence having at least two neighbors in $Z_m$). No outer vertex $w \notin V_m$ can be adjacent to two non-consecutive vertices $u_0, u_k \in Z_m$ ($k \ge 2$). Indeed, otherwise the simple $(k+2)$-gon $Q$ bounded by $[w, u_0]$, $[w, u_k]$, and the chain $u_0 - u_1 - \dots - u_k$ of $\partial P_m$ (enclosing a region exterior to $P_m$) would have interior angle $(7 - (i_j + 1))\alpha \ge 4\alpha = 8\pi/7$ at each $u_j$ ($1 \le j \le k-1$, where $i_j \in \{1,2\}$ is the inner-neighbor count of $u_j$) and at least $\alpha = 2\pi/7$ at $u_0, u_k, w$. Its angle sum would then be at least $(k-1)\frac{8\pi}{7} + 3\cdot\frac{2\pi}{7} = k\pi + \frac{(k-2)\pi}{7} \ge k\pi$, contradicting the hyperbolic angle-sum bound $< k\pi$ for a $(k+2)$-gon. Hence consecutive fans share only their common outer triangle on the intervening boundary edge of $P_m$, and non-consecutive fans share no outer vertex (meeting at most at an intervening vertex of $Z_m$). Consequently, the $3 - i$ interior outer vertices of each fan see only $v$ in $Z_m$ (type~$1$ in $Z_{m+1}$), the shared end vertices see exactly two neighbors in $Z_m$ (type~$2$ in $Z_{m+1}$), and $P_{m+1}$ is again a simple closed polygon whose boundary is $Z_{m+1}$. Concatenating fans around $Z_m$ gives $\sigma(1) = 112$ and $\sigma(2) = 12$.
+
+Parts~(a)--(c) follow immediately from $\sigma(1) = 112$ and $\sigma(2) = 12$: every $2$ is followed by at least one $1$, every run of $1$'s has length $1$ or $2$ according to its parent in $w_{m-1}$, and the number of doubles between two singles in $w_m$ equals the run length of $1$'s between their parent $2$'s in $w_{m-1}$, which is $1$ or $2$ according to the grandparent letter ($2$ or $1$) in $w_{m-2}$. Since $w_{m-2}$ has no adjacent $2$'s for $m \ge 4$, no two $\mathsf{S\,D\,S}$ arcs are adjacent in $Z_m$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\input{figures/fig5_zone_graph.tex}
+\caption{Combinatorial structure of three consecutive zones $Z_{m-2}, Z_{m-1}, Z_m$ of $\{3,7\}$ under $\sigma(1) = 112$, $\sigma(2) = 12$ (in the style of Bezdek~\cite[Fig.~3]{Bezdek1979}). Each $2$ in $Z_{m-2}$ produces an isolated $\mathsf{S\,D\,S}$ arc in $Z_m$ flanked by $\mathsf{S\,D\,D\,S}$ arcs. After joining all type-$2$ vertices in $Z_m$ (green) by Lemma~\ref{lem:1}, every $\mathsf{S\,D\,S}$ arc is closed first by Lemma~\ref{lem:3} along the red chain $c_4 - c_1 - c - c_3 - c_6 - c_7 - c_8$ (with $c_8 \in Z_{m-1}$ unfixed and $c_9 \in Z_m$ still fixed); every $\mathsf{S\,D\,D\,S}$ arc is then closed by the same Lemma~\ref{lem:3}.}
+\label{fig:zones}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Every finite subset $s \subset \SSet$ is contained in $U_N = Z_1 \cup \dots \cup Z_N$ for some $N \ge 1$. By Lemma~\ref{lem:bridge}(c), it suffices to prove by induction on $m \ge 1$ that $U_m$ is good.
+
+\emph{Zone $Z_1$.} Start with one circle of $Z_1$, which is good by Lemma~\ref{lem:bridge}(a). Join the next five circles of $Z_1$ in cyclic order by Lemma~\ref{lem:1} (each has two unfixed neighbors: $c_0$ and one ring neighbor). Join the seventh and last circle $c$ of $Z_1$ by Lemma~\ref{lem:2} (with $c_2 = c_0$ and $c_1, c_3 \in Z_1$ its two ring neighbors; $c_1, c_3$ lie in the current good set and have unfixed neighbors only in $Z_1 \cup \{c_0\}$). Hence $U_1 = Z_1$ is good.
+
+\emph{Zone $Z_2$ (given $U_1$ good).} By Lemma~\ref{lem:zones}(b), $w_2 = (1\,1\,2)^7$. First join all seven type-$2$ sites of $Z_2$ by Lemma~\ref{lem:1} (each has only its two neighbors in $Z_1$ unfixed). Next, traverse the seven doubles in cyclic order: in each of the first six doubles, join the first site by Lemma~\ref{lem:1} (one inner neighbor and one adjacent type-$2$ neighbor unfixed) and the second site by Lemma~\ref{lem:2} (the type-$2$ site beyond it still has its other ring neighbor in $Z_2$, as well as all $Z_3$ neighbors, fixed). For the seventh and final double, join its first site by Lemma~\ref{lem:1} and its second site $c$ by Lemma~\ref{lem:3} (taking $c_4, c_1, c, c_3, c_6, c_7, c_8$ along $Z_2$ across the seventh double, the intervening type-$2$ site $c_3$, and the first double, with $c_2, c_5 \in Z_1$ their two inner neighbors; all nine sites are distinct and $c_1, c_3, c_6, c_7 \in Z_2$ lie in the current good set). Thus $U_2$ is good.
+
+\emph{Zone $Z_m$ for $m \ge 3$ (given $U_{m-1}$ good).} First join all type-$2$ sites of $Z_m$ by Lemma~\ref{lem:1} (each has only its two inner neighbors in $Z_{m-1}$ unfixed). By Lemma~\ref{lem:zones}(b)--(c), the remaining sites of $Z_m$ partition into arcs between singles of types $\mathsf{S\,D\,S}$ (present only for $m \ge 4$, and never adjacent) and $\mathsf{S\,D\,D\,S}$.
+\begin{enumerate}
+\item \emph{Close every $\mathsf{S\,D\,S}$ arc first} (for $m \ge 4$). Write such an arc as $S_1 - t_1 - d_1 - d_2 - t_2 - S_2$, let $t_3 \in Z_m$ be the type-$2$ neighbor of $S_2$ beyond it, and let $c_9 \in Z_m$ be the other ring neighbor of $t_3$ in $Z_m$ (the first double-site of the adjacent $\mathsf{S\,D\,D\,S}$ arc; Figure~\ref{fig:zones}). Because no two $\mathsf{S\,D\,S}$ arcs are adjacent, $c_9$ is still fixed (and likewise on the $S_1$ side). Join $S_1$ and $S_2$ by Lemma~\ref{lem:2} (both of each single's type-$2$ neighbors still have their other ring neighbors in $Z_m$, as well as all $Z_{m+1}$ neighbors, fixed), join $d_1$ by Lemma~\ref{lem:1}, and finally close $c := d_2$ by Lemma~\ref{lem:3} with $c_4 = t_1$, $c_1 = d_1$, $c_3 = t_2$, $c_6 = S_2$, $c_7 = t_3$, $c_2, c_5 \in Z_{m-1}$ the inner neighbors of $(d_1, d_2)$ and $S_2$, and $c_8 \in Z_{m-1}$ the second inner neighbor of $t_3$. Because $c_9 \in Z_m$ and all $Z_{m+1}$ neighbors are fixed, the unfixed neighbors of $c_7 = t_3$ are precisely $\{c_6, c_5, c_8\}$; all nine sites are distinct (six in $Z_m$ and three consecutive sites $c_2, c_5, c_8$ in $Z_{m-1}$), and $c_1, c_3, c_6, c_7 \in Z_m$ lie in the current good set.
+\item \emph{Close every $\mathsf{S\,D\,D\,S}$ arc second.} Write such an arc as $S_1 - t_1 - d_1 - d_2 - t_2 - d_3 - d_4 - t_3 - S_2$. Each endpoint single $S_1$ (and similarly $S_2$) is either already joined---if the arc on its other side was already closed---or else both arcs meeting at $S_1$ still have their doubles unjoined, so $S_1$ can be joined by Lemma~\ref{lem:2} (both of its type-$2$ neighbors still have their other ring neighbors in $Z_m$, as well as all $Z_{m+1}$ neighbors, fixed). Next join $d_1$ and $d_4$ by Lemma~\ref{lem:1}, join $d_3$ by Lemma~\ref{lem:2} (with $d_2$ still fixed), and finally close $c := d_2$ by Lemma~\ref{lem:3} with $c_4 = t_1$, $c_1 = d_1$, $c_3 = t_2$, $c_6 = d_3$, $c_7 = d_4$, $c_8 = t_3$, and $c_2, c_5 \in Z_{m-1}$ the inner neighbors of $(d_1, d_2)$ and $(d_3, d_4)$ (all nine sites are distinct, $c_1, c_3, c_6, c_7 \in Z_m$ lie in the current good set, and no unjoined neighbor beyond $t_1$ or $t_3$ is required).
+\end{enumerate}
+Thus $U_m$ is good for every $m \ge 1$, completing the proof.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:order}]
+We first show that $g_7 = 3$. Every point $P \in \HH^2$ not at a site of $\{3,7\}$ lies in some closed triangle $\triangle uvw$ of $\{3,7\}$. If $P$ lies in the open interior of $\triangle uvw$, then $d(P,u)$, $d(P,v)$, and $d(P,w)$ are all strictly less than $2r$ (since all sides have length $2r$ and distance is strictly convex along geodesics), so the circle of radius $r$ centered at $P$ overlaps at least the three circles at $u,v,w$. If $P$ lies in the open interior of an edge $uv$, then $d(P,u)$, $d(P,v)$, and $d(P,w)$ are all strictly less than $2r$ (indeed also $d(P,w') < 2r$ for the reflected vertex $w'$ across $uv$, giving four overlapped circles). Thus $g_7 \ge 3$.
+
+For the reverse inequality $g_7 \le 3$, let $O$ be the circumcenter of a triangle $\triangle uvw$ of $\{3,7\}$. By Proposition~\ref{prop:identity} and~\eqref{eq:order}, $\rho^* = h - r < r$, so
+\[
+\rho^* < r < R_c < h < 2r.
+\]
+Hence the circle at $O$ overlaps $u, v, w$. Now let $x \notin \{u,v,w\}$ be any other site of $\{3,7\}$. The three rays $\overrightarrow{Ou}, \overrightarrow{Ov}, \overrightarrow{Ow}$ (at angle $2\pi/3 < \pi$ apart) partition $\HH^2$ into three closed convex sectors; without loss of generality, $x$ lies in the sector $\Sigma_{uv}$ bounded by $\overrightarrow{Ou}$ and $\overrightarrow{Ov}$. Since $O \in B(u,2r) \cap B(v,2r)$ and $d(x,u), d(x,v) \ge 2r$, the geodesic segment $[O,x] \subset \Sigma_{uv}$ meets $\partial(B(u,2r) \cup B(v,2r))$ at a point $y \in \Sigma_{uv}$; by symmetry between $u$ and $v$, assume $d(y,u) = 2r \le d(y,v)$. In polar coordinates about $u$ with $v$ at angle $0$ and $w$ at $+\alpha$, the circumcenter $O$ sits at $(R_c, +\alpha/2)$ and $\Sigma_{uv}$ lies in the closed half-plane on the $v$-side of the line $Ou$, so $y$ has angle $\varphi \in [\alpha/2 - \pi,\, \alpha/2] = [-6\pi/7,\, \pi/7]$. Since $d(y,u) = 2r \le d(y,v)$, Lemma~\ref{lem:polar} at $\rho = 2r$ gives $|\varphi| \ge \alpha = 2\pi/7$, leaving $\varphi \in [-6\pi/7,\, -2\pi/7]$. Hence the angle at $u$ between $O$ and $y$ is $\angle Ouy = \pi/7 - \varphi \in [3\pi/7,\, \pi]$, so $\angle Ouy \ge 3\alpha/2 = \beta(\rho^*) > \beta(R_c)$ (as $R_c > \rho^*$ and $\beta$ is strictly decreasing). By Lemma~\ref{lem:polar} applied about $u$ (to $O$ at radius $R_c < 2r$ and $y$ on $\partial B(u,2r)$), we obtain $d(O,x) \ge d(O,y) > 2r$. Thus $O$ overlaps only $u,v,w$, proving $g_7 = 3$.
+
+Since $\Pi_7$ is strongly solid (Theorem~\ref{thm:main}) and face-transitive, it is solid of order~$1$, so $k_7 \ge 1$. Conversely, for any integer $m \ge 2$, choose an $m$-truncation $\Pi' = \Pi_7 \setminus K$ with $u, v \in K$ and $w \notin K$; moving $w$ to the circumcenter $O$ gives a valid rearrangement $(\Pi' \setminus \{w\}) \cup \{O\}$ of $\{w\}$, since $d(O, x) > 2r$ for all $x \notin \{u, v, w\}$ (cf.~\cite[p.~301]{FejesToth1980}). If an isometry $\phi$ of $\HH^2$ mapped $(\Pi' \setminus \{w\}) \cup \{O\}$ onto an $m$-truncation $\Pi'' \subset \Pi_7$, then choosing a triangle $\Delta$ of $\{3,7\}$ whose three vertices lie in the cofinite set $\Pi' \setminus \{w\}$ shows---exactly as in the proof of Lemma~\ref{lem:trivial}---that $\phi(\Delta)$ is a triangle of $\{3,7\}$ and hence $\phi$ is a symmetry of $\{3,7\}$. Then $\phi(O) \in \Pi'' \subset \Pi_7$ forces $O \in \Pi_7$, contradicting $0 < d(O, u) = R_c < 2r$. Thus $\Pi_7$ is not solid of order~$m$ for any $m \ge 2$, so $k_7 \le 1$. Therefore $k_7 = 1 = g_7 - 2$.
+\end{proof}
+
+\section{Discussion}\label{sec:discussion}
+
+\subsection*{Summary and a note on the historical record}
+Theorem~\ref{thm:main} and Corollary~\ref{cor:order} settle the $p = 7$ case of L.~Fejes T\'oth's strong-solidity conjecture and of his order-of-solidity formula $k_p = g_p - 2$, reducing both problems to the single remaining case $p = 6$: the face-incircle packing of the Euclidean hexagonal tiling $\{6,3\}$ (the densest triangular-lattice circle packing) with one circle removed.
+
+We also clarify an attribution in the literature. B\'ar\'any and Dolbilin~\cite[p.~107]{BaranyDolbilin1988} cite only L.~Fejes T\'oth's 1968 paper~\cite{FejesToth1968} for the one-vacancy conjecture, while Connelly and Dickinson~\cite[\S1.3]{ConnellyDickinson2014} cite both~\cite{FejesToth1968} and~\cite{FejesToth1980} without citing Bezdek~\cite{Bezdek1979}. Inspection of~\cite{FejesToth1968} shows that it introduces solidity and proves solidity of $\{p,3\}$ without discussing the removal of a circle; the strong-solidity conjecture for $\{p,3\}$ ($p \ge 6$) first appears in print in A.~Bezdek~\cite[p.~203]{Bezdek1979} and L.~Fejes T\'oth~\cite[p.~299]{FejesToth1980}.
+
+\subsection*{Open directions}
+Three natural problems stand directly beyond our result:
+\begin{enumerate}
+\item \emph{The Euclidean case $p = 6$.} The strongest published partial results in this direction are uniform stability of the face-incircle packing of $\{6,3\}$ minus one circle for perturbations under $1/40$ of a diameter~\cite{BaranyDolbilin1988} (re-proved by rigidity methods in~\cite[Theorem~2.8.1]{BezdekBezdekConnelly1998}), strong solidity of the regular hexagonal tiling itself under translations~\cite{Heppes1994}, and Connelly and Dickinson's reduction to a torus density-gap conjecture~\cite{ConnellyDickinson2014}. At $p = 6$, the hyperbolic zone-peeling mechanism of~\cite{Bezdek1979} (and of Section~\ref{sec:zones} for $p = 7$) no longer applies in the flat hexagonal rings around the vacancy, leaving the full unconstrained Euclidean conjecture open.
+\item \emph{Exact value and asymptotics of $g_p$ for $p \ge 8$.} While Corollary~\ref{cor:order} establishes $g_7 = 3$ and L.~Fejes T\'oth~\cite{FejesToth1980} proved $k_p = g_p - 2$ for all $p \ge 8$ together with a heuristic lower bound $g_p \gtrsim c\sqrt{p}$ for a constant $c > 0$, the exact value and rigorous asymptotic order of $g_p$ as $p \to \infty$ remain open.
+\item \emph{Trihedral Archimedean tilings and higher-order solidity in $\RR^2$.} Plain solidity has been established for many trihedral Archimedean circle packings~\cite{GFejesToth1974,Heppes1992}, but their strong solidity and orders of solidity remain largely unexplored; in the Euclidean plane, L.~Fejes T\'oth's Problem~2~\cite[p.~302]{FejesToth1980}---whether there exists any packing of congruent convex discs that is solid of order~$2$---likewise remains open.
+\end{enumerate}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Google's Gemini, Anthropic's Claude and OpenAI's ChatGPT. The author takes full responsibility for the paper.
+
+\begin{thebibliography}{13}
+
+\bibitem{BaranyDolbilin1988}
+I.~B\'ar\'any and N.~P.~Dolbilin,
+\emph{A stability property of the densest circle packing},
+Monatsh. Math. \textbf{106} (1988), no.~2, 107--114.
+
+\bibitem{Bezdek1979}
+A.~Bezdek,
+\emph{Solid packing of circles in the hyperbolic plane},
+Studia Sci. Math. Hungar. \textbf{14} (1979), no.~1--3, 203--207.
+
+\bibitem{BezdekBezdekConnelly1998}
+A.~Bezdek, K.~Bezdek, and R.~Connelly,
+\emph{Finite and uniform stability of sphere packings},
+Discrete Comput. Geom. \textbf{20} (1998), no.~1, 111--130.
+
+\bibitem{ConnellyDickinson2014}
+R.~Connelly and W.~Dickinson,
+\emph{Periodic planar disc packings},
+Philos. Trans. R. Soc. A \textbf{372} (2014), no.~2008, 20120039, 17~pp., arXiv:1201.5965.
+
+\bibitem{Danzer1975}
+L.~Danzer,
+\emph{Endliche Punktmengen auf der $S^2$ mit maximalem Mindestabstand},
+Kolloquium \"uber diskrete Geometrie, Salzburg, 1975; full proof in \emph{Finite point-sets on $S^2$ with minimum distance as large as possible}, Discrete Math. \textbf{60} (1986), 3--66.
+
+\bibitem{GFejesToth1974}
+G.~Fejes T\'oth,
+\emph{Solid sets of circles},
+Studia Sci. Math. Hungar. \textbf{9} (1974), 101--109.
+
+\bibitem{FTFTK2022}
+G.~Fejes T\'oth, L.~Fejes T\'oth, and W.~Kuperberg,
+\emph{Ball packings in hyperbolic space},
+arXiv:2202.10797 (2022); published as Chapter~11 in \emph{Lagerungen: Arrangements in the Plane, on the Sphere, and in Space}, Grundlehren Math. Wiss., vol.~360, Springer, Cham, 2023, pp.~263--270.
+
+\bibitem{FejesToth1968}
+L.~Fejes T\'oth,
+\emph{Solid circle-packings and circle-coverings},
+Studia Sci. Math. Hungar. \textbf{3} (1968), 401--409.
+
+\bibitem{FejesToth1980}
+L.~Fejes T\'oth,
+\emph{Solid packing of circles in the hyperbolic plane},
+Studia Sci. Math. Hungar. \textbf{15} (1980), no.~1--3, 299--302.
+
+\bibitem{Goel2026Expanded}
+D.~Goel,
+\emph{L.~Fejes T\'oth's strong-solidity conjecture (1979) holds for $\{7,3\}$, and other miscellanea},
+expanded version, 2026, \url{https://doi.org/10.5281/zenodo.24569389}
+
+\bibitem{Heppes1992}
+A.~Heppes,
+\emph{Solid circle-packings in the Euclidean plane},
+Discrete Comput. Geom. \textbf{7} (1992), no.~1, 29--43.
+
+\bibitem{Heppes1994}
+A.~Heppes,
+\emph{On the solidity of the hexagonal tiling},
+in \emph{Intuitive Geometry} (Szeged, 1991), Colloq. Math. Soc. J\'anos Bolyai \textbf{63}, North-Holland, Amsterdam, 1994, pp.~151--154.
+
+\bibitem{Imre1964}
+M.~Imre,
+\emph{Kreislagerungen auf Fl\"achen konstanter Kr\"ummung},
+Acta Math. Acad. Sci. Hungar. \textbf{15} (1964), no.~1--2, 115--121.
+
+\end{thebibliography}
+
+\end{document}
