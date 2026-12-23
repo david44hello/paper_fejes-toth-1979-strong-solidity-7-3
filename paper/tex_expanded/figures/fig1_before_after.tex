@@ -1,0 +1,66 @@
+\begin{tikzpicture}[x=1.18cm, y=0.92cm, font=\small]
+\definecolor{holdsP}{RGB}{46,184,92}
+\definecolor{unknownP}{gray}{0.80}
+\definecolor{failsP}{RGB}{205,60,55}
+
+\draw[line width=0.7pt, gray!70] (0.5, 3.55) -- (4.42, 3.55);
+\node[above, font=\footnotesize] at (2.46, 3.57) {Spherical ($S^2$)};
+\node[above, font=\footnotesize] at (5.0, 3.57) {$\mathbb{R}^2$};
+\draw[line width=0.7pt, gray!70, ->, >=stealth] (5.58, 3.55) -- (9.35, 3.55);
+\node[above, font=\footnotesize] at (7.45, 3.57) {Hyperbolic ($\mathbb{H}^2$)};
+
+\draw[densely dashed, gray!60, line width=0.55pt] (4.5, -0.35) -- (4.5, 3.62);
+\draw[densely dashed, gray!60, line width=0.55pt] (5.5, -0.35) -- (5.5, 3.62);
+
+\node[left, inner sep=8pt] at (0.5, 2.825) {Before 1979 (Danzer \cite{Danzer1975})};
+\fill[failsP] (0.5, 2.55) rectangle (3.5, 3.10);
+\fill[holdsP] (3.5, 2.55) rectangle (4.5, 3.10);
+\fill[unknownP] (4.5, 2.55) -- (9.1, 2.55) -- (9.35, 2.825) -- (9.1, 3.10) -- (4.5, 3.10) -- cycle;
+\draw (0.5, 2.55) -- (9.1, 2.55) -- (9.35, 2.825) -- (9.1, 3.10) -- (0.5, 3.10) -- cycle;
+\draw (3.5, 2.55) -- (3.5, 3.10);
+\draw (4.5, 2.55) -- (4.5, 3.10);
+\node[text=white, font=\footnotesize\bfseries] at (2.0, 2.825) {not strongly solid};
+\node[text=white, font=\footnotesize\bfseries] at (4.0, 2.825) {proved};
+\node[font=\footnotesize] at (6.85, 2.825) {open ($p \ge 6$)};
+
+\node[left, inner sep=8pt] at (0.5, 1.555) {Bezdek 1979 \cite{Bezdek1979}};
+\fill[failsP] (0.5, 1.28) rectangle (3.5, 1.83);
+\fill[holdsP] (3.5, 1.28) rectangle (4.5, 1.83);
+\fill[unknownP] (4.5, 1.28) rectangle (6.5, 1.83);
+\fill[holdsP] (6.5, 1.28) -- (9.1, 1.28) -- (9.35, 1.555) -- (9.1, 1.83) -- (6.5, 1.83) -- cycle;
+\draw (0.5, 1.28) -- (9.1, 1.28) -- (9.35, 1.555) -- (9.1, 1.83) -- (0.5, 1.83) -- cycle;
+\draw (3.5, 1.28) -- (3.5, 1.83);
+\draw (4.5, 1.28) -- (4.5, 1.83);
+\draw (6.5, 1.28) -- (6.5, 1.83);
+\node[text=white, font=\footnotesize\bfseries] at (2.0, 1.555) {not strongly solid};
+\node[text=white, font=\footnotesize\bfseries] at (4.0, 1.555) {proved};
+\node[font=\footnotesize\bfseries] at (5.5, 1.555) {open ($p = 6, 7$)};
+\node[text=white, font=\footnotesize\bfseries] at (7.85, 1.555) {proved ($p \ge 8$)};
+
+\node[left, inner sep=8pt] at (0.5, 0.29) {\textbf{This paper}};
+\fill[failsP] (0.5, 0.0) rectangle (3.5, 0.58);
+\fill[holdsP] (3.5, 0.0) rectangle (4.5, 0.58);
+\fill[unknownP] (4.5, 0.0) rectangle (5.5, 0.58);
+\fill[holdsP] (5.5, 0.0) -- (9.1, 0.0) -- (9.35, 0.29) -- (9.1, 0.58) -- (5.5, 0.58) -- cycle;
+\draw (0.5, 0.0) -- (9.1, 0.0) -- (9.35, 0.29) -- (9.1, 0.58) -- (0.5, 0.58) -- cycle;
+\draw (3.5, 0.0) -- (3.5, 0.58);
+\draw (4.5, 0.0) -- (4.5, 0.58);
+\draw (5.5, 0.0) -- (5.5, 0.58);
+\draw (6.5, 0.0) -- (6.5, 0.58);
+\draw[line width=1.6pt, black] (5.5, 0.0) rectangle (6.5, 0.58);
+\node[text=white, font=\footnotesize\bfseries] at (2.0, 0.29) {not strongly solid};
+\node[text=white, font=\footnotesize\bfseries] at (4.0, 0.29) {proved};
+\node[font=\footnotesize\bfseries] at (5.0, 0.29) {open};
+\node[text=white, font=\scriptsize\bfseries, align=center, inner sep=0pt] at (6.0, 0.29) {Thm.\\[-2pt]{\hypersetup{linkcolor=white}\ref{thm:main}}};
+\node[text=white, font=\footnotesize\bfseries] at (7.85, 0.29) {proved ($p \ge 8$)};
+
+\draw[line width=1.4pt, black] (4.5, -0.35) -- (4.5, 1.96);
+\draw[line width=1.4pt, black] (6.5, -0.35) -- (6.5, 1.96);
+
+\draw[->, >=stealth, thick] (0.5, -0.35) -- (9.35, -0.35);
+\foreach \xx in {1.5,2.5,3.5,4.5,5.5,6.5,7.5,8.5} {\draw (\xx,-0.29) -- (\xx,-0.41);}
+\foreach \xx/\lbl in {1.0/{$2$}, 2.0/{$3$}, 3.0/{$4$}, 4.0/{$5$}, 5.0/{$6$}, 6.0/{$7$}, 7.0/{$8$}, 8.0/{$9$}, 8.85/{$\cdots$}} {
+  \node[anchor=base] at (\xx, -0.74) {\lbl};
+}
+\node[below, font=\footnotesize] at (4.95, -0.86) {Polygon degree $p$ of the regular trihedral tiling $\{p,3\}$};
+\end{tikzpicture}

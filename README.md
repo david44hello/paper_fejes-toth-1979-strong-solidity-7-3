@@ -6,7 +6,7 @@
 **Preprint (Zenodo, v3):** https://doi.org/10.5281/zenodo.25551188  
 **Hexagon Math:** https://hexagonmath.org/2611.01144  
 **Preprint (Zenodo, all versions):** https://doi.org/10.5281/zenodo.24569387  
-**Expanded Version (with further results):** https://doi.org/10.5281/zenodo.24569389  
+**Expanded Version (`v2`):** https://doi.org/10.5281/zenodo.25570568 (all versions: https://doi.org/10.5281/zenodo.24569389) · Hexagon: https://hexagonmath.org/2611.01143 · Permanent record: https://mathpreprints.org/GKHNL.ZKSMW  
 **Cryptographic Timestamps:** https://github.com/david44hello/paper_fejes-toth-1979-strong-solidity-7-3/tree/main/timestamps
 
 ## Summary
@@ -15,12 +15,14 @@ A packing of open circular discs in the sphere, Euclidean plane, or hyperbolic p
 
 ## Lean 4 Verification
 
-Lean 4 source: https://github.com/david44hello/paper_fejes-toth-1979-strong-solidity-7-3/tree/v1.00/lean (checked with `lake comparator` using `nanoda` 0.4.32; Palomar entry `PALOMAR-2026-11-29-000005` v1 at https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000005&version=1 registers 5 selected statements, covering Theorem 1.1, Corollary 1.2, the tiling certification, and the two equivalences for packing and overlap of open discs, on tag https://github.com/david44hello/paper_fejes-toth-1979-strong-solidity-7-3/tree/v1.01/lean ). All 43 checked statements (Theorem 1.1, Corollary 1.2, Lemmas 2.1–2.5, Proposition 3.1, Lemmas 3.2–3.3, 4.1, 4.3–4.5, and 5.1, Remark 4.2, and the in-text hyperbolic constants, metric-gap comparisons, and induction steps of Sections 1–5) are proved unconditionally using only Lean's three standard axioms (the companion expanded paper and the open Euclidean case p = 6 lie outside this formalization).
+Lean 4 source: https://github.com/david44hello/paper_fejes-toth-1979-strong-solidity-7-3/tree/v1.00/lean (checked with `lake comparator` using `nanoda` 0.4.32; Palomar entry `PALOMAR-2026-11-29-000005` v1 at https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000005&version=1 registers 5 selected statements, covering Theorem 1.1, Corollary 1.2, the tiling certification, and the two equivalences for packing and overlap of open discs, on tag https://github.com/david44hello/paper_fejes-toth-1979-strong-solidity-7-3/tree/v1.01/lean ). All 43 checked statements (Part I results comprising Theorem 1.1, Corollary 1.2, Lemmas 2.1–2.5, Proposition 3.1, Lemmas 3.2–3.3, 4.1, 4.3–4.5, and 5.1, Remark 4.2, and the in-text hyperbolic constants, metric-gap comparisons, and induction steps of Part I) are proved unconditionally using only Lean's three standard axioms. All results of Part II (the Euclidean hexagonal structural results, 30-circle counterexample, and near-lattice rigidity theorems for p = 6) and the unrestricted open Euclidean case p = 6 are not formalized as stated.
 
 ## Contents
 
 - `paper/Goel_Fejes_Toth_1979_strong_solidity_7_3_v3.pdf` — Focused preprint (v3, 16 pages; mathematics unchanged from v1.00).
 - `paper/tex/` — Complete LaTeX source (`Goel_Fejes_Toth_1979_strong_solidity_7_3_v3.tex` and `figures/`).
+- `paper/Goel_Fejes_Toth_1979_strong_solidity_7_3_expanded_v2.pdf` — Expanded preprint (v2, 25 pages).
+- `paper/tex_expanded/` — Complete LaTeX source for the expanded preprint (`Goel_Fejes_Toth_1979_strong_solidity_7_3_expanded_v2.tex` and `figures/`).
 - `lean/` — Unconditional Lean 4 formalization (unchanged from tag `v1.01`; tag `v1.00` holds the 43-statement standalone comparison snapshot). See `lean/README.md` for details and verification instructions.
 - `comparator/` — Independent Lean challenge statements and comparator configuration checking `lean/` (unchanged from tag `v1.01`).
 - `SHA256SUMS` — SHA-256 checksums of all release files on this commit.

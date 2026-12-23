@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=1.22cm, y=2.15cm, font=\footnotesize]
+\definecolor{holdsG}{RGB}{46,184,92}
+\definecolor{bezG}{RGB}{55,115,195}
+\fill[bezG!8] (6.6, -1.52) rectangle (14.4, 0.0);
+\draw[black!85, densely dashed, line width=0.9pt] (6.6, 0.0) -- (14.4, 0.0);
+\draw[->, >=stealth, thick] (6.6, -1.52) -- (14.55, -1.52) node[right] {$p$};
+\draw[->, >=stealth, thick] (6.6, -1.52) -- (6.6, 0.34) node[above] {$\Delta_p = h_p - (r_p + \rho_p^*)$};
+\foreach \pp in {7,8,9,10,11,12,13,14} {\draw (\pp,-1.52) -- (\pp,-1.57) node[below] {$\pp$};}
+\foreach \yy/\lbl in {0.0/{$0$}, -0.5/{$-0.5$}, -1.0/{$-1.0$}, -1.5/{$-1.5$}} {\draw (6.6,\yy) -- (6.52,\yy) node[left] {\lbl};}
+\draw[bezG!85, line width=1.1pt] (7,0.00000) -- (8,-0.26710) -- (9,-0.51794) -- (10,-0.74288) -- (11,-0.94494) -- (12,-1.12797) -- (13,-1.29517) -- (14,-1.44907);
+\filldraw[fill=holdsG, draw=black, line width=1.0pt] (7,0.00000) circle (3.6pt);
+\node[above right=2pt, font=\scriptsize\bfseries, text=holdsG!75!black] at (7,0.00000) {$p=7$: $\Delta_7 = 0$ (Prop.~\ref{prop:identity})};
+\filldraw[fill=bezG, draw=black, line width=0.6pt] (8,-0.26710) circle (2.4pt);
+\node[above right=2pt, font=\scriptsize, text=bezG!90!black] at (8.06,-0.26710) {$p=8$: $\Delta_8 \approx -0.267$};
+\filldraw[fill=bezG, draw=black, line width=0.6pt] (9,-0.51794) circle (2.4pt);
+\filldraw[fill=bezG, draw=black, line width=0.6pt] (10,-0.74288) circle (2.4pt);
+\filldraw[fill=bezG, draw=black, line width=0.6pt] (11,-0.94494) circle (2.4pt);
+\filldraw[fill=bezG, draw=black, line width=0.6pt] (12,-1.12797) circle (2.4pt);
+\filldraw[fill=bezG, draw=black, line width=0.6pt] (13,-1.29517) circle (2.4pt);
+\filldraw[fill=bezG, draw=black, line width=0.6pt] (14,-1.44907) circle (2.4pt);
+\node[anchor=south west, font=\scriptsize, text=bezG!85!black] at (6.75, -1.46) {Strict Bezdek regime \cite{Bezdek1979} ($\Delta_p < 0$, $p \ge 8$)};
+\end{tikzpicture}

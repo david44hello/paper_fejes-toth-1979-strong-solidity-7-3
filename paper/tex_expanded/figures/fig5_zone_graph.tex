@@ -1,0 +1,73 @@
+\begin{tikzpicture}[x=0.76cm, y=1.18cm, font=\footnotesize]
+\definecolor{t2C}{RGB}{46,168,92}
+\definecolor{t1sC}{RGB}{65,130,205}
+\definecolor{t1dC}{RGB}{235,155,35}
+\definecolor{closeC}{RGB}{205,60,55}
+\definecolor{innerG}{gray}{0.82}
+
+\draw[gray!55, line width=0.7pt] (0, 0) -- (15, 0);
+\draw[gray!55, line width=0.7pt] (0, 1) -- (15, 1);
+\draw[gray!55, line width=0.7pt] (0, 2) -- (15, 2);
+
+\node[left, inner sep=6pt, font=\footnotesize\bfseries] at (0, 0) {$Z_{m-2}$};
+\node[left, inner sep=6pt, font=\footnotesize\bfseries] at (0, 1) {$Z_{m-1}$};
+\node[left, inner sep=6pt, font=\footnotesize\bfseries] at (0, 2) {$Z_m$};
+
+\foreach \xa/\xb in {
+  2.0/1.0, 2.0/2.5, 2.0/4.5,
+  7.5/4.5, 7.5/7.5, 7.5/10.5,
+  13.0/10.5, 13.0/12.5, 13.0/14.0
+} {\draw[black!40, line width=0.55pt] (\xa, 0) -- (\xb, 1);}
+
+\foreach \xa/\xb in {
+  1.0/0.6, 1.0/1.5,
+  2.5/1.5, 2.5/2.3, 2.5/3.0, 2.5/3.7,
+  4.5/3.7, 4.5/4.5, 4.5/5.3,
+  7.5/5.3, 7.5/6.7, 7.5/8.3, 7.5/9.7,
+  10.5/9.7, 10.5/10.5, 10.5/11.3,
+  12.5/11.3, 12.5/12.4, 12.5/13.4, 12.5/14.4,
+  14.0/14.4
+} {\draw[black!40, line width=0.55pt] (\xa, 1) -- (\xb, 2);}
+
+\draw[closeC!80, line width=1.15pt] (5.3,2) -- (6.7,2) -- (8.3,2) -- (9.7,2) -- (10.5,2) -- (11.3,2) -- (12.5,1);
+
+\filldraw[fill=innerG, draw=black] (2.0, 0) circle (3.0pt) node[below=3pt, font=\scriptsize] {$1$};
+\filldraw[fill=innerG, draw=black] (7.5, 0) circle (3.0pt) node[below=3pt, font=\scriptsize] {$2$};
+\filldraw[fill=innerG, draw=black] (13.0,0) circle (3.0pt) node[below=3pt, font=\scriptsize] {$1$};
+
+\foreach \xx/\lbl in {1.0/1, 2.5/1, 4.5/2, 7.5/1, 10.5/2, 12.5/1, 14.0/1} {
+  \filldraw[fill=innerG, draw=black] (\xx, 1) circle (3.0pt)
+    node[below right=1pt, fill=white, fill opacity=0.82, text opacity=1, inner sep=0.8pt, font=\scriptsize] {$\lbl$};
+}
+\node[above left=1pt, fill=white, fill opacity=0.82, text opacity=1, inner sep=0.8pt, font=\scriptsize] at (7.5, 1.05) {$c_2$};
+\node[above left=1pt, fill=white, fill opacity=0.82, text opacity=1, inner sep=0.8pt, font=\scriptsize] at (10.5, 1.05) {$c_5$};
+\node[above right=1pt, fill=white, fill opacity=0.82, text opacity=1, inner sep=0.8pt, font=\scriptsize, text=closeC!85!black] at (12.52, 1.04) {$c_8$};
+
+\foreach \xx in {1.5, 3.7, 14.4} {
+  \filldraw[fill=t2C, draw=black] (\xx, 2) circle (3.3pt) node[above=3pt, font=\scriptsize, text=t2C!70!black] {$2$};
+}
+\filldraw[fill=t2C, draw=black] (5.3, 2) circle (3.3pt) node[above=3pt, font=\scriptsize, text=t2C!70!black] {$c_4$};
+\filldraw[fill=t2C, draw=black] (9.7, 2) circle (3.3pt) node[above=3pt, font=\scriptsize, text=t2C!70!black] {$c_3$};
+\filldraw[fill=t2C, draw=black] (11.3,2) circle (3.3pt) node[above=3pt, font=\scriptsize, text=t2C!70!black] {$c_7$};
+\filldraw[fill=t1sC, draw=black] (4.5, 2) circle (3.3pt) node[above=3pt, font=\scriptsize, text=t1sC!80!black] {$S_1$};
+\filldraw[fill=t1sC, draw=black] (10.5,2) circle (3.3pt) node[above=3pt, font=\scriptsize, text=t1sC!80!black] {$c_6$};
+\filldraw[fill=t1dC, draw=black] (6.7, 2) circle (3.3pt) node[above=3pt, font=\scriptsize] {$c_1$};
+\filldraw[fill=closeC, draw=black, line width=0.9pt] (8.3, 2) circle (3.9pt) node[above=4pt, font=\scriptsize\bfseries, text=closeC!90!black] {$c$};
+\filldraw[fill=white, draw=black, line width=0.9pt] (12.4, 2) circle (3.4pt) node[above=3pt, font=\scriptsize] {$c_9$};
+\filldraw[fill=white, draw=black, line width=0.9pt] (13.4, 2) circle (3.4pt);
+\filldraw[fill=white, draw=black, line width=0.9pt] (2.3, 2) circle (3.4pt);
+\filldraw[fill=white, draw=black, line width=0.9pt] (3.0, 2) circle (3.4pt);
+\filldraw[fill=white, draw=black, line width=0.9pt] (0.6, 2) circle (3.4pt);
+
+\draw[decorate, decoration={brace, amplitude=5pt}, thick, black!80] (4.3, 2.52) -- (10.7, 2.52)
+  node[midway, above=6pt, font=\footnotesize] {$\mathsf{S\,D\,S}$ arc (closed first at $c$ by Lemma~\ref{lem:3}; $c_8 \in Z_{m-1}$, $c_9$ still fixed)};
+
+\node[anchor=north, align=center, font=\scriptsize] at (7.5, -0.35) {%
+  \tikz\filldraw[fill=t2C,draw=black] (0,0) circle (2.6pt); $Z_m$ type $2$ (Lemma~\ref{lem:1}) \quad
+  \tikz\filldraw[fill=t1sC,draw=black] (0,0) circle (2.6pt); $Z_m$ single $\mathsf{S}$ (Lemma~\ref{lem:2}) \quad
+  \tikz\filldraw[fill=t1dC,draw=black] (0,0) circle (2.6pt); first of double (Lemma~\ref{lem:1}) \\[3pt]
+  \tikz\filldraw[fill=closeC,draw=black] (0,0) circle (2.8pt); closing site $c$ (Lemma~\ref{lem:3}) \quad
+  \tikz\filldraw[fill=white,draw=black] (0,0) circle (2.6pt); later $\mathsf{S\,D\,D\,S}$ arc (fixed) \quad
+  \tikz\filldraw[fill=innerG,draw=black] (0,0) circle (2.6pt); inner zones $Z_{m-2}, Z_{m-1}$
+};
+\end{tikzpicture}
