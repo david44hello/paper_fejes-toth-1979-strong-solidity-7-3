@@ -28,15 +28,16 @@
 \title[L.~Fejes T\'oth's strong-solidity conjecture (1979) holds for $\{7,3\}$]{L.~Fejes T\'oth's strong-solidity conjecture (1979)\\ holds for \texorpdfstring{$\{7,3\}$}{\{7,3\}}}
 \author{Dave Goel}
 \date{}
-\dedicatory{\upshape\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.24569388}{First version: November 25, 2026.}\textsuperscript{\normalfont 1}\quad This version: December 20, 2026.}
+\dedicatory{\upshape\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.24569388}{November 25, 2026}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/GDAEJ.SRWNL}{mathpreprints.org/GDAEJ.SRWNL}}
 
 \usepackage{enumitem}
 \usepackage{xurl}
 \urlstyle{same}
+\dimen\footins=9.2in
 \begin{document}
 
 \begin{abstract}
-A packing of open circular discs in the sphere, Euclidean plane, or hyperbolic plane is \emph{solid} if no finite subset can be rearranged so as to form, together with the rest, a packing not congruent to the original one; it is \emph{strongly solid} if it remains solid after any one circle is removed. L.~Fejes T\'oth conjectured that the face-incircles of the regular trihedral tiling $\{p,3\}$ form a strongly solid packing for every $p \ge 6$. A.~Bezdek (1979) proved the conjecture for all $p \ge 8$, leaving $p = 6$ (Euclidean) and $p = 7$ (hyperbolic) open. We prove that the face-incircles of $\{7,3\}$ form a strongly solid packing, leaving the Euclidean hexagonal packing $\{6,3\}$ as the sole remaining open case.\footnotemark[2]{} Combining this with an exact evaluation of the grade of saturatedness $g_7 = 3$, we obtain the order of solidity $k_7 = 1 = g_7 - 2$, settling L.~Fejes T\'oth's (1980) order-of-solidity formula at $p = 7$. The proof is elementary, self-contained, and computer-free. At $p = 7$, Bezdek's strict hyperbolic distance inequality degenerates to an exact equality reducing to an algebraic identity in $\mathbb{Q}(\cos(\pi/7))$, and concentric-zone runs shorten so his one-by-one joining order deadlocks; we overcome both obstructions with a sharp geometric pinning lemma and a single nine-site closing lemma tailored to the dual triangulation $\{3,7\}$. These results are verified in Lean.\footnotemark[3]
+A packing of open circular discs in the sphere, Euclidean plane, or hyperbolic plane is \emph{solid} if no finite subset can be rearranged so as to form, together with the rest, a packing not congruent to the original one; it is \emph{strongly solid} if it remains solid after any one circle is removed. L.~Fejes T\'oth conjectured that the face-incircles of the regular trihedral tiling $\{p,3\}$ form a strongly solid packing for every $p \ge 6$. A.~Bezdek (1979) proved the conjecture for all $p \ge 8$, leaving $p = 6$ (Euclidean) and $p = 7$ (hyperbolic) open. We prove that the face-incircles of $\{7,3\}$ form a strongly solid packing, leaving the Euclidean hexagonal packing $\{6,3\}$ as the sole remaining open case.{} Combining this with an exact evaluation of the grade of saturatedness $g_7 = 3$, we obtain the order of solidity $k_7 = 1 = g_7 - 2$, settling L.~Fejes T\'oth's (1980) order-of-solidity formula at $p = 7$. The proof is elementary, self-contained, and computer-free. At $p = 7$, Bezdek's strict hyperbolic distance inequality degenerates to an exact equality reducing to an algebraic identity in $\mathbb{Q}(\cos(\pi/7))$, and concentric-zone runs shorten so his one-by-one joining order deadlocks; we overcome both obstructions with a sharp geometric pinning lemma and a single nine-site closing lemma tailored to the dual triangulation $\{3,7\}$.\hspace{0.2em}\footnotemark[2]
 \end{abstract}
 
 \maketitle
@@ -45,14 +46,15 @@ A packing of open circular discs in the sphere, Euclidean plane, or hyperbolic p
 \skip\footins=7pt plus 6pt minus 3pt
 \enlargethispage{36pt}
 \vspace{-12pt}
-\footnotetext[1]{\raggedright Public chronology (all times UTC; \href{https://github.com/david44hello/paper_fejes-toth-1979-strong-solidity-7-3/tree/main/timestamps}{timestamp proofs} on GitHub):
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_fejes-toth-1979-strong-solidity-7-3/tree/main/timestamps}{timestamp proofs} on GitHub):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
-\item \textbf{2026-11-26, 20:55 UTC} --- v1.00 / first public Zenodo release (first version dated November 25, 2026; Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.24569388}{doi:10.5281/zenodo.24569388} (latest at \href{https://doi.org/10.5281/zenodo.24569387}{doi:10.5281/zenodo.24569387}; Lean~4 formalization at GitHub tag \texttt{v1.00}).
-\item \textbf{2026-12-20, 20:13 UTC} --- v2 (this version; Zenodo draft reserved; Lean wording standardized, mathematics and Lean source unchanged): Zenodo \href{https://doi.org/10.5281/zenodo.25462170}{doi:10.5281/zenodo.25462170} and GitHub \url{https://github.com/david44hello/paper_fejes-toth-1979-strong-solidity-7-3/tree/v2}
-\end{itemize}}
-\footnotetext[2]{\raggedright Expanded version, with further results~\cite{Goel2026Expanded}: \url{https://doi.org/10.5281/zenodo.24569389}}
-\footnotetext[3]{\raggedright These results are verified in Lean 4 using only Lean's three standard axioms, checked with lake comparator using nanoda 0.4.32, and registered on Palomar at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000005&version=1} for five selected statements. Lean source: \url{https://github.com/david44hello/paper_fejes-toth-1979-strong-solidity-7-3/tree/v1.00/lean} Details: The comparison on v1.00 covers all 43 statements of this focused paper. The registration on v1.01 covers Theorem~1.1, Corollary~1.2, the tiling certification and the two equivalences for packing and overlap of open discs. The Euclidean case remains open.}
-\setcounter{footnote}{3}
+\item \textbf{2026-11-26, 20:55 UTC} --- v1.00: \href{https://doi.org/10.5281/zenodo.24569388}{doi:10.5281/zenodo.24569388} (latest \href{https://doi.org/10.5281/zenodo.24569387}{24569387}) $\cdot$ \href{https://github.com/david44hello/paper_fejes-toth-1979-strong-solidity-7-3/tree/v1.00}{GitHub v1.00} $\cdot$ \href{https://hexagonmath.org/2611.01144}{Hexagon 2611.01144}
+\item \textbf{2026-12-20, 20:32 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25462170}{doi:10.5281/zenodo.25462170} $\cdot$ \href{https://github.com/david44hello/paper_fejes-toth-1979-strong-solidity-7-3/tree/v2}{GitHub v2}
+\item \textbf{2026-12-23, 03:57 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25551188}{doi:10.5281/zenodo.25551188} $\cdot$ \href{https://github.com/david44hello/paper_fejes-toth-1979-strong-solidity-7-3/tree/v3}{GitHub v3}
+\end{itemize}
+Expanded version, with further results~\cite{Goel2026Expanded}: \url{https://doi.org/10.5281/zenodo.24569389}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_fejes-toth-1979-strong-solidity-7-3/tree/v1.00/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; Palomar entry \texttt{PALOMAR-2026-11-29-000005} v1 at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000005&version=1} registers 5 selected statements, covering Theorem~1.1, Corollary~1.2, the tiling certification, and the two equivalences for packing and overlap of open discs, on tag \url{https://github.com/david44hello/paper_fejes-toth-1979-strong-solidity-7-3/tree/v1.01/lean} ). All 43 checked statements (Theorem~1.1, Corollary~1.2, Lemmas~2.1--2.5, Proposition~3.1, Lemmas~3.2--3.3, 4.1, 4.3--4.5, and~5.1, Remark~4.2, and the in-text hyperbolic constants, metric-gap comparisons, and induction steps of~Sections~1--5) are proved unconditionally using only Lean's three standard axioms (the companion expanded paper~\cite{Goel2026Expanded} and the open Euclidean case $p = 6$ lie outside this formalization).}
+\setcounter{footnote}{2}
 
 \section{Introduction}\label{sec:intro}
 
@@ -456,7 +458,7 @@ Three natural problems stand directly beyond our result:
 \end{enumerate}
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Google's Gemini, Anthropic's Claude and OpenAI's ChatGPT. The author takes full responsibility for the paper.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
 
 \begin{thebibliography}{13}
 
